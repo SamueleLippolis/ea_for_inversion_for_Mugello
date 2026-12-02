@@ -1,0 +1,22 @@
+{
+  "data_file": "data/whittier_narrow/ca100187pq-ok1.idl",
+  "intensity_law": 2,
+  "model": {
+    "latitude": 34.03,
+    "longitude": -118.11,
+    "strike": 263,
+    "rake": 100,
+    "dip": 43,
+    "depth": 16.5,
+    "length_plus": 3.3,
+    "length_minus": 13.1,
+    "mach_plus": 0.72,
+    "mach_minus": -0.7,
+    "s_velocity": 3.21,
+    "seismic_moment": 2.15e+25,
+    "samples": 256,
+    "sampling_interval": 0.05,
+    "intensity_rounding": "truncate",
+    "near_field_geometry": "latitude"
+  }
+}

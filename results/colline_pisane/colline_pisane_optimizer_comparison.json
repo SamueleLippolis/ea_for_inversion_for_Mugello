@@ -1,7 +1,7 @@
 {
-  "ga_nga_report": "/home/samuele/projects/ea_for_inversion_for_Mugello/results/colline_pisane_ga_nga.json",
-  "pso_report": "/home/samuele/projects/ea_for_inversion_for_Mugello/results/colline_pisane_pso.json",
-  "data_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/data/liv1846-n108.txt",
+  "ga_nga_report": "/home/samuele/projects/ea_for_inversion_for_Mugello/results/colline_pisane/colline_pisane_ga_nga.json",
+  "pso_report": "/home/samuele/projects/ea_for_inversion_for_Mugello/results/colline_pisane/colline_pisane_pso.json",
+  "data_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/data/colline_pisane/liv1846-n108.txt",
   "site_count": 108,
   "intensity_law": 2,
   "same_problem": true,

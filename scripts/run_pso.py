@@ -19,14 +19,17 @@ from earthquake_forward_model.pso import ParticleSwarmSearch, SwarmSettings
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path,
-                        default=ROOT / "configs/colline_pisane_pso.json")
+                        default=ROOT / "configs/colline_pisane/colline_pisane_pso.json")
     parser.add_argument("--output", type=Path,
-                        default=ROOT / "results/colline_pisane_pso.json")
+                        default=ROOT / "results/colline_pisane/colline_pisane_pso.json")
     parser.add_argument("--swarm-size", type=int, help="override particle count")
     parser.add_argument("--iterations", type=int, help="override iteration count")
+    parser.add_argument("--seed", type=int, help="override random seed for repeated experiments")
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text())
+    if args.seed is not None:
+        config["seed"] = args.seed
     forward_path = Path(config["forward_config"])
     if not forward_path.is_absolute():
         forward_path = ROOT / forward_path
@@ -38,7 +41,8 @@ def main() -> None:
 
     space = SearchSpace(
         tuple(Gene(name, **config["bounds"][name]) for name in PARAMETERS),
-        {key: forward["model"][key] for key in ("samples", "sampling_interval")},
+        {key: forward["model"][key] for key in ("samples", "sampling_interval", "intensity_rounding",
+                                     "near_field_geometry") if key in forward["model"]},
     )
     settings = SwarmSettings(
         config["swarm_size"] if args.swarm_size is None else args.swarm_size,

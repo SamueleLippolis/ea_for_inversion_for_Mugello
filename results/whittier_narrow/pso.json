@@ -1,0 +1,143 @@
+{
+  "configuration": "configs/whittier_narrow/pso.json",
+  "data_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/data/whittier_narrow/ca100187pq-ok1.idl",
+  "seed": 333,
+  "swarm_size": 24,
+  "iterations": 20,
+  "inertia_weight": 0.7,
+  "cognitive_weight": 1.5,
+  "social_weight": 1.5,
+  "maximum_velocity_fraction": 0.2,
+  "unique_forward_evaluations": 504,
+  "pso": [
+    {
+      "run": 1,
+      "residual": 72.0,
+      "model": {
+        "latitude": 33.99,
+        "longitude": -118.01,
+        "strike": 139.0,
+        "rake": 78.0,
+        "dip": 37.0,
+        "depth": 18.8,
+        "length_plus": 7.2,
+        "length_minus": 14.2,
+        "mach_plus": 0.65,
+        "mach_minus": -0.69,
+        "s_velocity": 3.29,
+        "seismic_moment": 2.65e+25,
+        "samples": 256,
+        "sampling_interval": 0.05,
+        "intensity_rounding": "truncate",
+        "near_field_geometry": "latitude"
+      }
+    }
+  ],
+  "history": [
+    {
+      "stage": "PSO",
+      "iteration": 0,
+      "best_residual": 141.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 1,
+      "best_residual": 114.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 2,
+      "best_residual": 102.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 3,
+      "best_residual": 96.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 4,
+      "best_residual": 80.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 5,
+      "best_residual": 80.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 6,
+      "best_residual": 80.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 7,
+      "best_residual": 80.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 8,
+      "best_residual": 80.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 9,
+      "best_residual": 78.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 10,
+      "best_residual": 78.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 11,
+      "best_residual": 77.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 12,
+      "best_residual": 75.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 13,
+      "best_residual": 73.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 14,
+      "best_residual": 73.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 15,
+      "best_residual": 73.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 16,
+      "best_residual": 72.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 17,
+      "best_residual": 72.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 18,
+      "best_residual": 72.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 19,
+      "best_residual": 72.0
+    },
+    {
+      "stage": "PSO",
+      "iteration": 20,
+      "best_residual": 72.0
+    }
+  ]
+}

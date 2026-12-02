@@ -26,10 +26,10 @@ from compare_fortran_python import (
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path,
-                        default=ROOT / "results/colline_pisane_ga_nga.json",
+                        default=ROOT / "results/colline_pisane/colline_pisane_ga_nga.json",
                         help="JSON report from run_ga_nga.py or run_pso.py")
     parser.add_argument("--output", type=Path,
-                        default=ROOT / "results/colline_pisane_ga_nga_fortran_comparison.json")
+                        default=ROOT / "results/colline_pisane/colline_pisane_ga_nga_fortran_comparison.json")
     parser.add_argument("--compiler", default="gfortran")
     parser.add_argument("--rtol", type=float, default=2e-4,
                         help="relative KF tolerance")
@@ -51,13 +51,25 @@ def main() -> int:
     if not stages:
         parser.error("input report contains no GA, NGA, or PSO solutions")
 
+    config_path = Path(inversion["configuration"])
+    if not config_path.is_absolute():
+        config_path = ROOT / config_path
+    config = json.loads(config_path.read_text())
+    forward_path = Path(config["forward_config"])
+    if not forward_path.is_absolute():
+        forward_path = ROOT / forward_path
+    forward = json.loads(forward_path.read_text())
+    if forward.get("intensity_law", 2) != 2:
+        parser.error("Fortran comparison currently requires intensity law 2")
+    geometry = forward["model"].get("near_field_geometry", "legacy_longitude")
+
     comparisons = []
     with tempfile.TemporaryDirectory(prefix="inversion-fortran-comparison-") as temporary:
         build = Path(temporary)
         kernel = build / "pqu7_kernel.f"
         executable = build / "fortran_reference"
         output = build / "reference.txt"
-        extract_fortran_kernel(ROOT / "fortran_code/pqu7v2.f", kernel)
+        extract_fortran_kernel(ROOT / "fortran_code/pqu7v2.f", kernel, geometry)
         subprocess.run([
             compiler, "-O0", "-std=legacy", "-ffixed-line-length-none",
             str(ROOT / "scripts/fortran_reference_driver.f"), str(kernel),
@@ -70,10 +82,13 @@ def main() -> int:
                 identity = candidate[identity_key]
                 model_dict = candidate["model"]
                 model = SourceModelParameters(**model_dict)
+                if model.near_field_geometry != geometry:
+                    parser.error("reported source geometry differs from forward configuration")
                 python = evaluate_forward_model(model, observations)
                 values = ["0" if name is None else str(model_dict[name])
                           for name in FORTRAN_PARAMETER_ORDER]
-                subprocess.run([str(executable), str(data_path), str(output), *values],
+                subprocess.run([str(executable), str(data_path), str(output), *values,
+                                "2" if model.intensity_rounding == "truncate" else "1"],
                                check=True, cwd=ROOT, capture_output=True)
                 f_residual, f_predicted, f_distances, f_kf = read_fortran_results(output)
                 if len(f_predicted) != len(observations):
@@ -137,6 +152,8 @@ def main() -> int:
         "inversion_report": str(args.input),
         "data_file": str(data_path),
         "fortran_source": "fortran_code/pqu7v2.f",
+        "near_field_geometry": geometry,
+        "fortran_geometry_adapted_from_pgakfdeme9": geometry == "latitude",
         "kf_relative_tolerance": args.rtol,
         "distance_absolute_tolerance_km": args.distance_tol,
         "all_scores_match": all(item["score_parity"] for item in comparisons),

@@ -1,0 +1,776 @@
+{
+  "configuration": "configs/whittier_narrow/ga_nga.json",
+  "data_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/data/whittier_narrow/ca100187pq-ok1.idl",
+  "seed": 333,
+  "stage_settings": {
+    "ga": {
+      "population_size": 24,
+      "generations": 20,
+      "replacement_count": 5,
+      "crossover_probability": 0.9,
+      "mutation_probability": 0.06,
+      "restart_after": 10
+    },
+    "nga": {
+      "population_size": 24,
+      "generations": 20,
+      "replacement_count": 5,
+      "crossover_probability": 0.9,
+      "mutation_probability": 0.06,
+      "restart_after": 10
+    }
+  },
+  "population_size": 24,
+  "generations_per_stage": 20,
+  "replacement_count": 5,
+  "restart_after": 10,
+  "demes": 4,
+  "niche_radius": 0.085,
+  "unique_forward_evaluations": 639,
+  "ga": [
+    {
+      "deme": 1,
+      "residual": 115.0,
+      "model": {
+        "latitude": 34.13,
+        "longitude": -118.05,
+        "strike": 241.0,
+        "rake": 76.0,
+        "dip": 36.0,
+        "depth": 16.3,
+        "length_plus": 7.9,
+        "length_minus": 16.7,
+        "mach_plus": 0.66,
+        "mach_minus": -0.65,
+        "s_velocity": 3.25,
+        "seismic_moment": 4.3e+25,
+        "samples": 256,
+        "sampling_interval": 0.05,
+        "intensity_rounding": "truncate",
+        "near_field_geometry": "latitude"
+      }
+    }
+  ],
+  "nga": [
+    {
+      "deme": 1,
+      "residual": 120.0,
+      "model": {
+        "latitude": 34.02,
+        "longitude": -118.21,
+        "strike": 131.0,
+        "rake": 88.0,
+        "dip": 63.0,
+        "depth": 18.2,
+        "length_plus": 13.2,
+        "length_minus": 14.6,
+        "mach_plus": 0.69,
+        "mach_minus": -0.74,
+        "s_velocity": 3.39,
+        "seismic_moment": 2.24e+25,
+        "samples": 256,
+        "sampling_interval": 0.05,
+        "intensity_rounding": "truncate",
+        "near_field_geometry": "latitude"
+      }
+    },
+    {
+      "deme": 2,
+      "residual": 103.0,
+      "model": {
+        "latitude": 34.3,
+        "longitude": -117.99,
+        "strike": 210.0,
+        "rake": 99.0,
+        "dip": 78.0,
+        "depth": 19.3,
+        "length_plus": 18.8,
+        "length_minus": 17.5,
+        "mach_plus": 0.75,
+        "mach_minus": -0.74,
+        "s_velocity": 3.32,
+        "seismic_moment": 4.34e+25,
+        "samples": 256,
+        "sampling_interval": 0.05,
+        "intensity_rounding": "truncate",
+        "near_field_geometry": "latitude"
+      }
+    },
+    {
+      "deme": 3,
+      "residual": 87.0,
+      "model": {
+        "latitude": 33.95,
+        "longitude": -118.04,
+        "strike": 266.0,
+        "rake": 100.0,
+        "dip": 40.0,
+        "depth": 18.8,
+        "length_plus": 12.6,
+        "length_minus": 7.5,
+        "mach_plus": 0.64,
+        "mach_minus": -0.67,
+        "s_velocity": 3.15,
+        "seismic_moment": 3.68e+25,
+        "samples": 256,
+        "sampling_interval": 0.05,
+        "intensity_rounding": "truncate",
+        "near_field_geometry": "latitude"
+      }
+    },
+    {
+      "deme": 4,
+      "residual": 129.0,
+      "model": {
+        "latitude": 34.24,
+        "longitude": -118.15,
+        "strike": 0.0,
+        "rake": 35.0,
+        "dip": 76.0,
+        "depth": 18.5,
+        "length_plus": 1.2,
+        "length_minus": 16.6,
+        "mach_plus": 0.7,
+        "mach_minus": -0.72,
+        "s_velocity": 3.6,
+        "seismic_moment": 6.03e+25,
+        "samples": 256,
+        "sampling_interval": 0.05,
+        "intensity_rounding": "truncate",
+        "near_field_geometry": "latitude"
+      }
+    }
+  ],
+  "history": [
+    {
+      "stage": "GA",
+      "generation": 0,
+      "deme": 1,
+      "best_residual": 122.0
+    },
+    {
+      "stage": "GA",
+      "generation": 1,
+      "deme": 1,
+      "best_residual": 122.0
+    },
+    {
+      "stage": "GA",
+      "generation": 2,
+      "deme": 1,
+      "best_residual": 122.0
+    },
+    {
+      "stage": "GA",
+      "generation": 3,
+      "deme": 1,
+      "best_residual": 122.0
+    },
+    {
+      "stage": "GA",
+      "generation": 4,
+      "deme": 1,
+      "best_residual": 122.0
+    },
+    {
+      "stage": "GA",
+      "generation": 5,
+      "deme": 1,
+      "best_residual": 122.0
+    },
+    {
+      "stage": "GA",
+      "generation": 6,
+      "deme": 1,
+      "best_residual": 122.0
+    },
+    {
+      "stage": "GA",
+      "generation": 7,
+      "deme": 1,
+      "best_residual": 122.0
+    },
+    {
+      "stage": "GA",
+      "generation": 8,
+      "deme": 1,
+      "best_residual": 122.0
+    },
+    {
+      "stage": "GA",
+      "generation": 9,
+      "deme": 1,
+      "best_residual": 122.0
+    },
+    {
+      "stage": "GA",
+      "generation": 10,
+      "deme": 1,
+      "best_residual": 116.0
+    },
+    {
+      "stage": "GA",
+      "generation": 11,
+      "deme": 1,
+      "best_residual": 116.0
+    },
+    {
+      "stage": "GA",
+      "generation": 12,
+      "deme": 1,
+      "best_residual": 116.0
+    },
+    {
+      "stage": "GA",
+      "generation": 13,
+      "deme": 1,
+      "best_residual": 116.0
+    },
+    {
+      "stage": "GA",
+      "generation": 14,
+      "deme": 1,
+      "best_residual": 116.0
+    },
+    {
+      "stage": "GA",
+      "generation": 15,
+      "deme": 1,
+      "best_residual": 116.0
+    },
+    {
+      "stage": "GA",
+      "generation": 16,
+      "deme": 1,
+      "best_residual": 116.0
+    },
+    {
+      "stage": "GA",
+      "generation": 17,
+      "deme": 1,
+      "best_residual": 116.0
+    },
+    {
+      "stage": "GA",
+      "generation": 18,
+      "deme": 1,
+      "best_residual": 116.0
+    },
+    {
+      "stage": "GA",
+      "generation": 19,
+      "deme": 1,
+      "best_residual": 115.0
+    },
+    {
+      "stage": "GA",
+      "generation": 20,
+      "deme": 1,
+      "best_residual": 115.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 0,
+      "deme": 1,
+      "best_residual": 221.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 0,
+      "deme": 2,
+      "best_residual": 162.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 0,
+      "deme": 3,
+      "best_residual": 217.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 0,
+      "deme": 4,
+      "best_residual": 182.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 1,
+      "deme": 1,
+      "best_residual": 172.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 1,
+      "deme": 2,
+      "best_residual": 162.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 1,
+      "deme": 3,
+      "best_residual": 217.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 1,
+      "deme": 4,
+      "best_residual": 182.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 2,
+      "deme": 1,
+      "best_residual": 172.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 2,
+      "deme": 2,
+      "best_residual": 162.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 2,
+      "deme": 3,
+      "best_residual": 173.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 2,
+      "deme": 4,
+      "best_residual": 182.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 3,
+      "deme": 1,
+      "best_residual": 172.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 3,
+      "deme": 2,
+      "best_residual": 162.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 3,
+      "deme": 3,
+      "best_residual": 152.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 3,
+      "deme": 4,
+      "best_residual": 182.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 4,
+      "deme": 1,
+      "best_residual": 172.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 4,
+      "deme": 2,
+      "best_residual": 149.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 4,
+      "deme": 3,
+      "best_residual": 152.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 4,
+      "deme": 4,
+      "best_residual": 182.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 5,
+      "deme": 1,
+      "best_residual": 172.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 5,
+      "deme": 2,
+      "best_residual": 149.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 5,
+      "deme": 3,
+      "best_residual": 126.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 5,
+      "deme": 4,
+      "best_residual": 182.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 6,
+      "deme": 1,
+      "best_residual": 172.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 6,
+      "deme": 2,
+      "best_residual": 131.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 6,
+      "deme": 3,
+      "best_residual": 126.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 6,
+      "deme": 4,
+      "best_residual": 182.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 7,
+      "deme": 1,
+      "best_residual": 172.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 7,
+      "deme": 2,
+      "best_residual": 130.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 7,
+      "deme": 3,
+      "best_residual": 126.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 7,
+      "deme": 4,
+      "best_residual": 176.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 8,
+      "deme": 1,
+      "best_residual": 171.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 8,
+      "deme": 2,
+      "best_residual": 130.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 8,
+      "deme": 3,
+      "best_residual": 126.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 8,
+      "deme": 4,
+      "best_residual": 164.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 9,
+      "deme": 1,
+      "best_residual": 171.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 9,
+      "deme": 2,
+      "best_residual": 130.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 9,
+      "deme": 3,
+      "best_residual": 99.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 9,
+      "deme": 4,
+      "best_residual": 157.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 10,
+      "deme": 1,
+      "best_residual": 168.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 10,
+      "deme": 2,
+      "best_residual": 130.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 10,
+      "deme": 3,
+      "best_residual": 99.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 10,
+      "deme": 4,
+      "best_residual": 157.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 11,
+      "deme": 1,
+      "best_residual": 120.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 11,
+      "deme": 2,
+      "best_residual": 127.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 11,
+      "deme": 3,
+      "best_residual": 99.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 11,
+      "deme": 4,
+      "best_residual": 157.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 12,
+      "deme": 1,
+      "best_residual": 120.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 12,
+      "deme": 2,
+      "best_residual": 127.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 12,
+      "deme": 3,
+      "best_residual": 99.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 12,
+      "deme": 4,
+      "best_residual": 151.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 13,
+      "deme": 1,
+      "best_residual": 120.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 13,
+      "deme": 2,
+      "best_residual": 119.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 13,
+      "deme": 3,
+      "best_residual": 99.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 13,
+      "deme": 4,
+      "best_residual": 151.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 14,
+      "deme": 1,
+      "best_residual": 120.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 14,
+      "deme": 2,
+      "best_residual": 119.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 14,
+      "deme": 3,
+      "best_residual": 97.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 14,
+      "deme": 4,
+      "best_residual": 151.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 15,
+      "deme": 1,
+      "best_residual": 120.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 15,
+      "deme": 2,
+      "best_residual": 119.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 15,
+      "deme": 3,
+      "best_residual": 97.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 15,
+      "deme": 4,
+      "best_residual": 145.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 16,
+      "deme": 1,
+      "best_residual": 120.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 16,
+      "deme": 2,
+      "best_residual": 113.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 16,
+      "deme": 3,
+      "best_residual": 97.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 16,
+      "deme": 4,
+      "best_residual": 145.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 17,
+      "deme": 1,
+      "best_residual": 120.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 17,
+      "deme": 2,
+      "best_residual": 112.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 17,
+      "deme": 3,
+      "best_residual": 97.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 17,
+      "deme": 4,
+      "best_residual": 145.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 18,
+      "deme": 1,
+      "best_residual": 120.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 18,
+      "deme": 2,
+      "best_residual": 112.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 18,
+      "deme": 3,
+      "best_residual": 93.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 18,
+      "deme": 4,
+      "best_residual": 130.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 19,
+      "deme": 1,
+      "best_residual": 120.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 19,
+      "deme": 2,
+      "best_residual": 103.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 19,
+      "deme": 3,
+      "best_residual": 93.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 19,
+      "deme": 4,
+      "best_residual": 130.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 20,
+      "deme": 1,
+      "best_residual": 120.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 20,
+      "deme": 2,
+      "best_residual": 103.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 20,
+      "deme": 3,
+      "best_residual": 87.0
+    },
+    {
+      "stage": "NGA",
+      "generation": 20,
+      "deme": 4,
+      "best_residual": 129.0
+    }
+  ]
+}

@@ -41,6 +41,9 @@ c     fixed model, bypassing the original random-search main program.
       d2r=pig/deg
       eps=epsilon(1.)
       nrnd=1
+      call get_command_argument(19,arg)
+      if (len_trim(arg).gt.0) read(arg,*) nrnd
+      if (nrnd.ne.1.and.nrnd.ne.2) stop 5
       do i=1,ns
         slat(i)=vlat(i)*d2r
         slon(i)=vlon(i)*d2r

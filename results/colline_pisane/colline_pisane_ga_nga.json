@@ -1,6 +1,6 @@
 {
-  "configuration": "/home/samuele/projects/ea_for_inversion_for_Mugello/configs/colline_pisane_ga_nga.json",
-  "data_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/data/liv1846-n108.txt",
+  "configuration": "/home/samuele/projects/ea_for_inversion_for_Mugello/configs/colline_pisane/colline_pisane_ga_nga.json",
+  "data_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/data/colline_pisane/liv1846-n108.txt",
   "seed": 333,
   "population_size": 24,
   "generations_per_stage": 20,

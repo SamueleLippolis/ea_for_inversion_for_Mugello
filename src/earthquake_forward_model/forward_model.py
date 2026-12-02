@@ -28,8 +28,14 @@ class SourceModelParameters:
     seismic_moment: float
     samples: int = 512
     sampling_interval: float = 0.05
+    intensity_rounding: str = "nearest"
+    near_field_geometry: str = "legacy_longitude"
 
     def __post_init__(self) -> None:
+        if self.intensity_rounding not in ("nearest", "truncate"):
+            raise ValueError("intensity_rounding must be nearest or truncate")
+        if self.near_field_geometry not in ("legacy_longitude", "latitude"):
+            raise ValueError("unknown near_field_geometry")
         if self.depth <= 0 or self.length_plus <= 0 or self.length_minus <= 0:
             raise ValueError("depth and fault lengths must be positive")
         if self.s_velocity <= 0 or self.seismic_moment <= 0:
@@ -264,13 +270,17 @@ def evaluate_forward_model(
     if not positive_far:
         raise ValueError("model produced no positive kinematic values beyond 5 km")
     log_moment = math.log10(model.seismic_moment)
-    near_intensity = _round_half_away_from_zero(
+    round_intensity = (math.trunc if model.intensity_rounding == "truncate"
+                       else _round_half_away_from_zero)
+    near_intensity = round_intensity(
         _calculate_macroseismic_intensity(
             math.log10(max(positive_far)), log_moment, intensity_law))
     strike = math.radians(model.strike)
     predicted = []
     for site, value in zip(observations, values):
-        xt = (site.longitude-model.longitude) * (111.117*math.cos(model.longitude*math.pi/180))
+        reference_latitude = (model.latitude if model.near_field_geometry == "latitude"
+                              else model.longitude)
+        xt = (site.longitude-model.longitude) * (111.117*math.cos(reference_latitude*math.pi/180))
         yt = (site.latitude-model.latitude) * 111.117
         xr = xt*math.cos(strike) - yt*math.sin(strike)
         yr = xt*math.sin(strike) + yt*math.cos(strike)
@@ -278,7 +288,7 @@ def evaluate_forward_model(
         if in_near_field:
             synthetic = near_intensity
         elif value > 0.0:
-            synthetic = _round_half_away_from_zero(
+            synthetic = round_intensity(
                 _calculate_macroseismic_intensity(
                     math.log10(value), log_moment, intensity_law))
         else:

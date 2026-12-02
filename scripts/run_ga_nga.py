@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import argparse
 import json
 from pathlib import Path
@@ -20,15 +22,18 @@ from earthquake_forward_model.inversion import (
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path,
-                        default=ROOT / "configs/colline_pisane_ga_nga.json")
+                        default=ROOT / "configs/colline_pisane/colline_pisane_ga_nga.json")
     parser.add_argument("--output", type=Path,
-                        default=ROOT / "results/colline_pisane_ga_nga.json")
+                        default=ROOT / "results/colline_pisane/colline_pisane_ga_nga.json")
     parser.add_argument("--population", type=int, help="override population per deme")
     parser.add_argument("--generations", type=int, help="override generations per stage")
     parser.add_argument("--demes", type=int, help="override NGA deme count")
+    parser.add_argument("--seed", type=int, help="override random seed for repeated experiments")
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text())
+    if args.seed is not None:
+        config["seed"] = args.seed
     forward_path = Path(config["forward_config"])
     if not forward_path.is_absolute():
         forward_path = ROOT / forward_path
@@ -41,7 +46,8 @@ def main() -> None:
     bounds = config["bounds"]
     space = SearchSpace(tuple(Gene(name, **bounds[name]) for name in PARAMETERS),
                         {key: forward["model"][key]
-                         for key in ("samples", "sampling_interval")})
+                         for key in ("samples", "sampling_interval", "intensity_rounding",
+                                     "near_field_geometry") if key in forward["model"]})
     population_size = config["population_size"] if args.population is None else args.population
     generations = config["generations"] if args.generations is None else args.generations
     replacement_count = max(2, round(population_size * config["replacement_fraction"]))
@@ -64,8 +70,17 @@ def main() -> None:
                   flush=True)
         return record
 
-    ga = search.run(settings, progress=progress("GA"))
-    nga = search.run(settings, demes=demes, radius=radius, progress=progress("NGA"))
+    def stage_settings(name):
+        stage = config.get(name, {})
+        size = stage.get("population_size", settings.population_size) if args.population is None else args.population
+        count = stage.get("generations", settings.generations) if args.generations is None else args.generations
+        return replace(settings, population_size=size, generations=count,
+                       replacement_count=max(2, round(size * config["replacement_fraction"])))
+
+    ga_settings = stage_settings("ga_stage")
+    nga_settings = stage_settings("nga_stage")
+    ga = search.run(ga_settings, progress=progress("GA"))
+    nga = search.run(nga_settings, demes=demes, radius=radius, progress=progress("NGA"))
 
     def summary(populations):
         return [{"deme": i, "residual": population[0].residual,
@@ -76,6 +91,7 @@ def main() -> None:
         "configuration": str(args.config),
         "data_file": str(data_path),
         "seed": config["seed"],
+        "stage_settings": {"ga": vars(ga_settings), "nga": vars(nga_settings)},
         "population_size": population_size,
         "generations_per_stage": generations,
         "replacement_count": replacement_count,

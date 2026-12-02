@@ -218,8 +218,9 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Keep project folders, but ignore their contents
-/data/*
-!/data/.gitkeep
+/data/**
+!/data/**/
+!/data/**/.gitkeep
 /papers/*
 !/papers/.gitkeep
 /fortran_code/*

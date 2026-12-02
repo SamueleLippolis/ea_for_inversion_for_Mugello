@@ -1,0 +1,74 @@
+{
+  "forward_config": "configs/whittier_narrow/forward_model.json",
+  "seed": 333,
+  "population_size": 24,
+  "generations": 20,
+  "replacement_fraction": 0.2,
+  "crossover_probability": 0.9,
+  "mutation_probability": 0.06,
+  "restart_after": 10,
+  "demes": 4,
+  "niche_radius": 0.085,
+  "bounds": {
+    "latitude": {
+      "lower": 33.7,
+      "upper": 34.3,
+      "step": 0.01
+    },
+    "longitude": {
+      "lower": -118.4,
+      "upper": -117.8,
+      "step": 0.01
+    },
+    "strike": {
+      "lower": 0,
+      "upper": 359,
+      "step": 1
+    },
+    "rake": {
+      "lower": 0,
+      "upper": 180,
+      "step": 1
+    },
+    "dip": {
+      "lower": 0,
+      "upper": 90,
+      "step": 1
+    },
+    "depth": {
+      "lower": 5,
+      "upper": 20,
+      "step": 0.1
+    },
+    "length_plus": {
+      "lower": 0.1,
+      "upper": 20,
+      "step": 0.1
+    },
+    "length_minus": {
+      "lower": 0.1,
+      "upper": 20,
+      "step": 0.1
+    },
+    "mach_plus": {
+      "lower": 0.64,
+      "upper": 0.76,
+      "step": 0.01
+    },
+    "mach_minus": {
+      "lower": -0.76,
+      "upper": -0.64,
+      "step": 0.01
+    },
+    "s_velocity": {
+      "lower": 3,
+      "upper": 3.7,
+      "step": 0.01
+    },
+    "seismic_moment": {
+      "lower": 1e+25,
+      "upper": 6.4e+25,
+      "step": 1e+23
+    }
+  }
+}

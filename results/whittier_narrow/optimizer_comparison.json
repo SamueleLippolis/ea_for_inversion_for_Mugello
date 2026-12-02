@@ -1,0 +1,241 @@
+{
+  "ga_nga_report": "results/whittier_narrow/ga_nga.json",
+  "pso_report": "results/whittier_narrow/pso.json",
+  "data_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/data/whittier_narrow/ca100187pq-ok1.idl",
+  "site_count": 186,
+  "intensity_law": 2,
+  "same_problem": true,
+  "ga_nga_search": {
+    "seed": 333,
+    "stage_settings": {
+      "ga": {
+        "population_size": 24,
+        "generations": 20,
+        "replacement_count": 5,
+        "crossover_probability": 0.9,
+        "mutation_probability": 0.06,
+        "restart_after": 10
+      },
+      "nga": {
+        "population_size": 24,
+        "generations": 20,
+        "replacement_count": 5,
+        "crossover_probability": 0.9,
+        "mutation_probability": 0.06,
+        "restart_after": 10
+      }
+    },
+    "population_size": 24,
+    "generations_per_stage": 20,
+    "demes": 4,
+    "unique_forward_evaluations": 639
+  },
+  "pso_search": {
+    "seed": 333,
+    "swarm_size": 24,
+    "iterations": 20,
+    "unique_forward_evaluations": 504
+  },
+  "ranked_solutions": [
+    {
+      "algorithm": "PSO",
+      "run_or_deme": 1,
+      "residual": 72.0,
+      "model": {
+        "latitude": 33.99,
+        "longitude": -118.01,
+        "strike": 139.0,
+        "rake": 78.0,
+        "dip": 37.0,
+        "depth": 18.8,
+        "length_plus": 7.2,
+        "length_minus": 14.2,
+        "mach_plus": 0.65,
+        "mach_minus": -0.69,
+        "s_velocity": 3.29,
+        "seismic_moment": 2.65e+25,
+        "samples": 256,
+        "sampling_interval": 0.05,
+        "intensity_rounding": "truncate",
+        "near_field_geometry": "latitude"
+      }
+    },
+    {
+      "algorithm": "NGA",
+      "run_or_deme": 3,
+      "residual": 87.0,
+      "model": {
+        "latitude": 33.95,
+        "longitude": -118.04,
+        "strike": 266.0,
+        "rake": 100.0,
+        "dip": 40.0,
+        "depth": 18.8,
+        "length_plus": 12.6,
+        "length_minus": 7.5,
+        "mach_plus": 0.64,
+        "mach_minus": -0.67,
+        "s_velocity": 3.15,
+        "seismic_moment": 3.68e+25,
+        "samples": 256,
+        "sampling_interval": 0.05,
+        "intensity_rounding": "truncate",
+        "near_field_geometry": "latitude"
+      }
+    },
+    {
+      "algorithm": "NGA",
+      "run_or_deme": 2,
+      "residual": 103.0,
+      "model": {
+        "latitude": 34.3,
+        "longitude": -117.99,
+        "strike": 210.0,
+        "rake": 99.0,
+        "dip": 78.0,
+        "depth": 19.3,
+        "length_plus": 18.8,
+        "length_minus": 17.5,
+        "mach_plus": 0.75,
+        "mach_minus": -0.74,
+        "s_velocity": 3.32,
+        "seismic_moment": 4.34e+25,
+        "samples": 256,
+        "sampling_interval": 0.05,
+        "intensity_rounding": "truncate",
+        "near_field_geometry": "latitude"
+      }
+    },
+    {
+      "algorithm": "GA",
+      "run_or_deme": 1,
+      "residual": 115.0,
+      "model": {
+        "latitude": 34.13,
+        "longitude": -118.05,
+        "strike": 241.0,
+        "rake": 76.0,
+        "dip": 36.0,
+        "depth": 16.3,
+        "length_plus": 7.9,
+        "length_minus": 16.7,
+        "mach_plus": 0.66,
+        "mach_minus": -0.65,
+        "s_velocity": 3.25,
+        "seismic_moment": 4.3e+25,
+        "samples": 256,
+        "sampling_interval": 0.05,
+        "intensity_rounding": "truncate",
+        "near_field_geometry": "latitude"
+      }
+    },
+    {
+      "algorithm": "NGA",
+      "run_or_deme": 1,
+      "residual": 120.0,
+      "model": {
+        "latitude": 34.02,
+        "longitude": -118.21,
+        "strike": 131.0,
+        "rake": 88.0,
+        "dip": 63.0,
+        "depth": 18.2,
+        "length_plus": 13.2,
+        "length_minus": 14.6,
+        "mach_plus": 0.69,
+        "mach_minus": -0.74,
+        "s_velocity": 3.39,
+        "seismic_moment": 2.24e+25,
+        "samples": 256,
+        "sampling_interval": 0.05,
+        "intensity_rounding": "truncate",
+        "near_field_geometry": "latitude"
+      }
+    },
+    {
+      "algorithm": "NGA",
+      "run_or_deme": 4,
+      "residual": 129.0,
+      "model": {
+        "latitude": 34.24,
+        "longitude": -118.15,
+        "strike": 0.0,
+        "rake": 35.0,
+        "dip": 76.0,
+        "depth": 18.5,
+        "length_plus": 1.2,
+        "length_minus": 16.6,
+        "mach_plus": 0.7,
+        "mach_minus": -0.72,
+        "s_velocity": 3.6,
+        "seismic_moment": 6.03e+25,
+        "samples": 256,
+        "sampling_interval": 0.05,
+        "intensity_rounding": "truncate",
+        "near_field_geometry": "latitude"
+      }
+    }
+  ],
+  "best_ga_nga": {
+    "algorithm": "NGA",
+    "run_or_deme": 3,
+    "residual": 87.0,
+    "model": {
+      "latitude": 33.95,
+      "longitude": -118.04,
+      "strike": 266.0,
+      "rake": 100.0,
+      "dip": 40.0,
+      "depth": 18.8,
+      "length_plus": 12.6,
+      "length_minus": 7.5,
+      "mach_plus": 0.64,
+      "mach_minus": -0.67,
+      "s_velocity": 3.15,
+      "seismic_moment": 3.68e+25,
+      "samples": 256,
+      "sampling_interval": 0.05,
+      "intensity_rounding": "truncate",
+      "near_field_geometry": "latitude"
+    }
+  },
+  "best_pso": {
+    "algorithm": "PSO",
+    "run_or_deme": 1,
+    "residual": 72.0,
+    "model": {
+      "latitude": 33.99,
+      "longitude": -118.01,
+      "strike": 139.0,
+      "rake": 78.0,
+      "dip": 37.0,
+      "depth": 18.8,
+      "length_plus": 7.2,
+      "length_minus": 14.2,
+      "mach_plus": 0.65,
+      "mach_minus": -0.69,
+      "s_velocity": 3.29,
+      "seismic_moment": 2.65e+25,
+      "samples": 256,
+      "sampling_interval": 0.05,
+      "intensity_rounding": "truncate",
+      "near_field_geometry": "latitude"
+    }
+  },
+  "pso_minus_ga_nga_residual": -15.0,
+  "pso_minus_ga_nga_parameters": {
+    "latitude": 0.03999999999999915,
+    "longitude": 0.030000000000001137,
+    "strike": -127.0,
+    "rake": -22.0,
+    "dip": -3.0,
+    "depth": 0.0,
+    "length_plus": -5.3999999999999995,
+    "length_minus": 6.699999999999999,
+    "mach_plus": 0.010000000000000009,
+    "mach_minus": -0.019999999999999907,
+    "s_velocity": 0.14000000000000012,
+    "seismic_moment": -1.03e+25
+  },
+  "normalized_best_source_distance": 0.15623030080420328
+}

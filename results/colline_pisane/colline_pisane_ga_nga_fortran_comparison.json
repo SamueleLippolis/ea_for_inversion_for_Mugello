@@ -1,7 +1,7 @@
 {
   "comparison_type": "Fortran forward model evaluated at Python GA-NGA solutions",
-  "inversion_report": "/home/samuele/projects/ea_for_inversion_for_Mugello/results/colline_pisane_ga_nga.json",
-  "data_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/data/liv1846-n108.txt",
+  "inversion_report": "/home/samuele/projects/ea_for_inversion_for_Mugello/results/colline_pisane/colline_pisane_ga_nga.json",
+  "data_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/data/colline_pisane/liv1846-n108.txt",
   "fortran_source": "fortran_code/pqu7v2.f",
   "kf_relative_tolerance": 0.0002,
   "distance_absolute_tolerance_km": 0.002,

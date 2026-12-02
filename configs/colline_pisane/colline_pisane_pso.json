@@ -1,5 +1,5 @@
 {
-  "forward_config": "configs/colline_pisane_forward_model.json",
+  "forward_config": "configs/colline_pisane/colline_pisane_forward_model.json",
   "seed": 333,
   "swarm_size": 24,
   "iterations": 20,

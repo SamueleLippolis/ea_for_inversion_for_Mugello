@@ -1,0 +1,53 @@
+[
+  {
+    "name": "GA solution 1; published SSE 63",
+    "model": {
+      "strike": 259,
+      "rake": 99,
+      "dip": 43,
+      "longitude": -118.11,
+      "latitude": 34.05,
+      "depth": 17.4,
+      "length_minus": 4.4,
+      "length_plus": 2.9,
+      "s_velocity": 3.53,
+      "mach_plus": 0.7,
+      "mach_minus": -0.7,
+      "seismic_moment": 2.14e+25
+    }
+  },
+  {
+    "name": "GA solution 2; published SSE 61",
+    "model": {
+      "strike": 67,
+      "rake": 97,
+      "dip": 46,
+      "longitude": -118.02,
+      "latitude": 34.06,
+      "depth": 19.1,
+      "length_minus": 3.6,
+      "length_plus": 3.0,
+      "s_velocity": 3.48,
+      "mach_plus": 0.66,
+      "mach_minus": -0.76,
+      "seismic_moment": 2.14e+25
+    }
+  },
+  {
+    "name": "NGA deme 2; published SSE 64",
+    "model": {
+      "strike": 76,
+      "rake": 96,
+      "dip": 49,
+      "longitude": -118.11,
+      "latitude": 34.03,
+      "depth": 17.8,
+      "length_minus": 3.5,
+      "length_plus": 13.1,
+      "s_velocity": 3.26,
+      "mach_plus": 0.72,
+      "mach_minus": -0.67,
+      "seismic_moment": 2.22e+25
+    }
+  }
+]

@@ -1,8 +1,8 @@
 {
   "comparison_type": "Python and Fortran forward models",
-  "config_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/configs/colline_pisane_forward_model.json",
-  "sources_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/configs/forward_comparison_sources.json",
-  "data_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/data/liv1846-n108.txt",
+  "config_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/configs/colline_pisane/colline_pisane_forward_model.json",
+  "sources_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/configs/colline_pisane/forward_comparison_sources.json",
+  "data_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/data/colline_pisane/liv1846-n108.txt",
   "fortran_source": "fortran_code/pqu7v2.f",
   "kf_relative_tolerance": 0.0002,
   "distance_absolute_tolerance_km": 0.002,

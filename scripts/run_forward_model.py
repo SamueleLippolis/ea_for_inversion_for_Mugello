@@ -21,10 +21,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--config", type=Path,
-        default=ROOT / "configs/colline_pisane_forward_model.json")
+        default=ROOT / "configs/colline_pisane/colline_pisane_forward_model.json")
     parser.add_argument(
         "--output", type=Path,
-        default=ROOT / "results/colline_pisane_forward_model.csv")
+        default=ROOT / "results/colline_pisane/colline_pisane_forward_model.csv")
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     data_path = Path(config["data_file"])

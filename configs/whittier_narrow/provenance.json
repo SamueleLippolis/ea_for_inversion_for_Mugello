@@ -1,0 +1,78 @@
+{
+  "dataset": {
+    "path": "data/whittier_narrow/ca100187pq-ok1.idl",
+    "sha256": "a1cc026cb84bee1d3fd741b2aeee9e58ccfed41a6c0095fcd9cf11ae4f423c26",
+    "observations": 186,
+    "scale": "Modified Mercalli 1931, as described in Gentile et al. 2004; file has no metadata",
+    "identity_with_paper_dataset": "not independently established"
+  },
+  "paper_sources": {
+    "bounds_and_steps": "papers/BSSA-1737.pdf, Table 2, printed p.1743",
+    "reference_sources": "papers/BSSA-1737.pdf, Table 1, printed p.1742",
+    "intensity_law": "papers/BSSA-WiNa.pdf, Eq.2, printed p.48",
+    "truncation": "papers/BSSA-WiNa.pdf, printed p.48"
+  },
+  "implementation_choices": {
+    "length_minimum_km": {
+      "value": 0.1,
+      "reason": "Paper includes zero; both current Python and Fortran kernel divide by length. Exclude zero explicitly."
+    },
+    "samples": {
+      "value": 256,
+      "source": "fortran_code/pgakf9.conf nsampl (configuration for another event, not evidence of Whittier sampling)"
+    },
+    "sampling_interval": {
+      "value": 0.05,
+      "source": "fortran_code/pgakfdeme9.f funcval dt"
+    },
+    "near_field_geometry": {
+      "value": "latitude",
+      "source": "fortran_code/pgakfdeme9.f kf2int; pqu7v2.f instead uses longitude"
+    },
+    "intensity_rounding": {
+      "value": "truncate",
+      "source": "2003 paper p.48 and Fortran iround mode 2; supplied pgakf9.conf selects mode 1 for another event"
+    },
+    "ga_controls": {
+      "replacement_fraction": 0.2,
+      "crossover_probability": 0.9,
+      "mutation_probability": 0.06,
+      "restart_after": 10,
+      "seed": 333,
+      "niche_radius": 0.085,
+      "source": "pgakfdeme9.f and pgakf9.conf; not established as Whittier-specific settings"
+    },
+    "pso": "Existing repository coefficients, exploratory extension; not supplied by either paper"
+  },
+  "profiles": {
+    "ga_nga.json": "Short exploratory run: 24 individuals, 20 generations, four NGA demes; not a convergence claim",
+    "ga_nga_paper_budget.json": "GA 20000/500; NGA 2000 per deme/2000, four demes. Fixed generations, not paper stopping criterion; Python GA is not PGAPack.",
+    "pso.json": "24 particles, 20 iterations; not evaluation-budget matched to GA/NGA"
+  },
+  "reference_residuals": [
+    {
+      "name": "NGA deme 1",
+      "paper_sse": 60,
+      "python_sse": 67,
+      "fortran_adapted_sse": 67
+    },
+    {
+      "name": "GA solution 1",
+      "paper_sse": 63,
+      "python_sse": 61,
+      "fortran_adapted_sse": 61
+    },
+    {
+      "name": "GA solution 2",
+      "paper_sse": 61,
+      "python_sse": 62,
+      "fortran_adapted_sse": 62
+    },
+    {
+      "name": "NGA deme 2",
+      "paper_sse": 64,
+      "python_sse": 70,
+      "fortran_adapted_sse": 70
+    }
+  ]
+}

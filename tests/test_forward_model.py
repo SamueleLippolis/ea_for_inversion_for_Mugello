@@ -18,7 +18,7 @@ class ForwardModelTest(unittest.TestCase):
         model = SourceModelParameters(43.475, 10.55, 349.5, 79.5, 45.0, 9.0,
                                       13.0, 13.0, 0.54, -0.54, 3.69, 2e24)
         observations = load_intensity_observations(
-            ROOT / "data/liv1846-n108.txt")
+            ROOT / "data/colline_pisane/liv1846-n108.txt")
         result = evaluate_forward_model(model, observations)
         self.assertEqual(len(result.predicted_intensities), 108)
         self.assertTrue(math.isfinite(result.residual))
@@ -31,7 +31,7 @@ class ForwardModelTest(unittest.TestCase):
         # Mixed bounds A, site 8: the second rupture ends before the first.
         model = SourceModelParameters(43.45, 10.60, 359, 70, 50, 8,
                                       16, 10, 0.58, -0.50, 3.72, 1e24)
-        site = load_intensity_observations(ROOT / "data/liv1846-n108.txt")[7]
+        site = load_intensity_observations(ROOT / "data/colline_pisane/liv1846-n108.txt")[7]
         result = evaluate_forward_model(model, (site,))
         self.assertTrue(math.isclose(result.kinematic_values[0], 0.108823344,
                                       rel_tol=2e-4))

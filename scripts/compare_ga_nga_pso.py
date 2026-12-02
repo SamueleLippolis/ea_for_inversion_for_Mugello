@@ -51,11 +51,11 @@ def normalized_model_distance(first: dict, second: dict, bounds: dict) -> float:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--ga-nga", type=Path,
-                        default=ROOT / "results/colline_pisane_ga_nga.json")
+                        default=ROOT / "results/colline_pisane/colline_pisane_ga_nga.json")
     parser.add_argument("--pso", type=Path,
-                        default=ROOT / "results/colline_pisane_pso.json")
+                        default=ROOT / "results/colline_pisane/colline_pisane_pso.json")
     parser.add_argument("--output", type=Path,
-                        default=ROOT / "results/colline_pisane_optimizer_comparison.json")
+                        default=ROOT / "results/colline_pisane/colline_pisane_optimizer_comparison.json")
     args = parser.parse_args()
 
     ga_nga = json.loads(args.ga_nga.read_text())
@@ -68,8 +68,8 @@ def main() -> None:
         parser.error("reports use different parameter bounds or steps")
     if ga_forward.get("intensity_law", 2) != pso_forward.get("intensity_law", 2):
         parser.error("reports use different intensity laws")
-    for name in ("samples", "sampling_interval"):
-        if ga_forward["model"][name] != pso_forward["model"][name]:
+    for name in ("samples", "sampling_interval", "intensity_rounding", "near_field_geometry"):
+        if ga_forward["model"].get(name) != pso_forward["model"].get(name):
             parser.error(f"reports use different {name} values")
 
     ga_rows = candidates(ga_nga, ("ga", "nga"))
@@ -101,6 +101,7 @@ def main() -> None:
         "same_problem": True,
         "ga_nga_search": {
             "seed": ga_nga["seed"],
+            "stage_settings": ga_nga.get("stage_settings"),
             "population_size": ga_nga["population_size"],
             "generations_per_stage": ga_nga["generations_per_stage"],
             "demes": ga_nga["demes"],

@@ -1,6 +1,6 @@
 {
-  "configuration": "/home/samuele/projects/ea_for_inversion_for_Mugello/configs/colline_pisane_pso.json",
-  "data_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/data/liv1846-n108.txt",
+  "configuration": "/home/samuele/projects/ea_for_inversion_for_Mugello/configs/colline_pisane/colline_pisane_pso.json",
+  "data_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/data/colline_pisane/liv1846-n108.txt",
   "seed": 333,
   "swarm_size": 24,
   "iterations": 20,

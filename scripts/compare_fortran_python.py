@@ -30,12 +30,22 @@ FORTRAN_PARAMETER_ORDER = (
 )
 
 
-def extract_fortran_kernel(source: Path, destination: Path) -> None:
+def extract_fortran_kernel(source: Path, destination: Path,
+                           near_field_geometry: str = "legacy_longitude") -> None:
     """Remove only the original main program, retaining its subroutines."""
     lines = source.read_text().splitlines(keepends=True)
     marker = next(i for i, line in enumerate(lines)
                   if line.lower().startswith("      real function feps"))
-    destination.write_text("".join(lines[marker:]))
+    kernel = "".join(lines[marker:])
+    if near_field_geometry == "latitude":
+        # Match the coordinate convention in pgakfdeme9.f without changing originals.
+        old = "111.117*cos((vpar(2)*d2r))"
+        if kernel.count(old) != 1:
+            raise ValueError("cannot locate the Fortran near-field coordinate expression")
+        kernel = kernel.replace(old, "111.117*cos((vpar(1)*d2r))")
+    elif near_field_geometry != "legacy_longitude":
+        raise ValueError("unknown near_field_geometry")
+    destination.write_text(kernel)
 
 
 def read_fortran_results(path: Path):
@@ -72,15 +82,15 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--config", type=Path,
-        default=ROOT / "configs/colline_pisane_forward_model.json")
+        default=ROOT / "configs/colline_pisane/colline_pisane_forward_model.json")
     parser.add_argument(
         "--sources", type=Path,
-        default=ROOT / "configs/forward_comparison_sources.json",
+        default=ROOT / "configs/colline_pisane/forward_comparison_sources.json",
         help="JSON list of named model variations to compare after the configured source")
     parser.add_argument("--compiler", default="gfortran")
     parser.add_argument(
         "--output", type=Path,
-        default=ROOT / "results/colline_pisane_fortran_python_comparison.json",
+        default=ROOT / "results/colline_pisane/colline_pisane_fortran_python_comparison.json",
         help="path for the JSON comparison report")
     parser.add_argument("--rtol", type=float, default=2e-4,
                         help="relative tolerance for single-precision Fortran values")
@@ -109,7 +119,8 @@ def main() -> int:
         kernel = build / "pqu7_kernel.f"
         executable = build / "fortran_reference"
         output = build / "reference.txt"
-        extract_fortran_kernel(ROOT / "fortran_code/pqu7v2.f", kernel)
+        extract_fortran_kernel(ROOT / "fortran_code/pqu7v2.f", kernel,
+                               config["model"].get("near_field_geometry", "legacy_longitude"))
         subprocess.run([
             compiler, "-O0", "-std=legacy", "-ffixed-line-length-none",
             str(ROOT / "scripts/fortran_reference_driver.f"), str(kernel),
@@ -118,10 +129,13 @@ def main() -> int:
         all_passed = True
         for name, model_dict in sources:
             model = SourceModelParameters(**model_dict)
+            if model.near_field_geometry != config["model"].get("near_field_geometry", "legacy_longitude"):
+                raise ValueError("comparison sources must share near_field_geometry")
             python_result = evaluate_forward_model(model, observations, intensity_law=2)
             values = ["0" if parameter is None else str(model_dict[parameter])
                       for parameter in FORTRAN_PARAMETER_ORDER]
-            subprocess.run([str(executable), str(data_path), str(output), *values],
+            subprocess.run([str(executable), str(data_path), str(output), *values,
+                            "2" if model.intensity_rounding == "truncate" else "1"],
                            check=True, cwd=ROOT, capture_output=True)
             f_residual, f_predicted, f_distances, f_kf = read_fortran_results(output)
             if len(f_predicted) != len(observations):
@@ -186,6 +200,8 @@ def main() -> int:
         "sources_file": str(args.sources),
         "data_file": str(data_path),
         "fortran_source": "fortran_code/pqu7v2.f",
+        "near_field_geometry": config["model"].get("near_field_geometry", "legacy_longitude"),
+        "fortran_geometry_adapted_from_pgakfdeme9": config["model"].get("near_field_geometry") == "latitude",
         "kf_relative_tolerance": args.rtol,
         "distance_absolute_tolerance_km": args.distance_tol,
         "all_full_parity": all_passed,
