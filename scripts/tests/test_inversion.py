@@ -3,20 +3,23 @@ from pathlib import Path
 import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 
-from earthquake_forward_model.inversion import (
-    EvolutionSearch, EvolutionSettings, Gene, Individual, PARAMETERS, SearchSpace,
+from src.inversion import (
+    Gene, Individual, PARAMETERS, SearchSpace,
 )
 
+from src.ga import EvolutionSettings, GeneticSearch
+from src.nga import NichingGeneticSearch
 
-class QuadraticSearch(EvolutionSearch):
+
+class QuadraticSearch(NichingGeneticSearch):
     def evaluate(self, genome):
         return Individual(genome, float(sum(value * value for value in genome)))
 
 
-class FlatSearch(EvolutionSearch):
+class FlatSearch(GeneticSearch):
     def __init__(self, *args):
         super().__init__(*args)
         self.restarts = 0

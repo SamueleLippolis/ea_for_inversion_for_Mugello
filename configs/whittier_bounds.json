@@ -1,14 +1,13 @@
 {
-  "forward_config": "configs/whittier_narrow/forward_model.json",
-  "seed": 333,
-  "population_size": 24,
-  "generations": 20,
-  "replacement_fraction": 0.2,
-  "crossover_probability": 0.9,
-  "mutation_probability": 0.06,
-  "restart_after": 10,
-  "demes": 4,
-  "niche_radius": 0.085,
+  "dataset": "whittier",
+  "data_file": "data/whittier_narrow/ca100187pq-ok1.idl",
+  "intensity_law": 2,
+  "forward_settings": {
+    "samples": 256,
+    "sampling_interval": 0.05,
+    "intensity_rounding": "truncate",
+    "near_field_geometry": "latitude"
+  },
   "bounds": {
     "latitude": {
       "lower": 33.7,

@@ -7,7 +7,7 @@ import math
 from typing import Callable
 
 from .forward_model import IntensityObservation
-from .inversion import EvolutionSearch, Genome, Individual, SearchSpace
+from .inversion import InversionSearch, Genome, Individual, SearchSpace
 
 
 @dataclass(frozen=True)
@@ -40,7 +40,7 @@ class Particle:
     best: Individual
 
 
-class ParticleSwarmSearch(EvolutionSearch):
+class ParticleSwarmSearch(InversionSearch):
     """Evaluate rounded particle positions with the shared forward-model fitness."""
 
     def __init__(self, space: SearchSpace,

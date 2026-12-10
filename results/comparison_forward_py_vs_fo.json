@@ -1,6 +1,6 @@
 {
   "comparison_type": "Python and Fortran forward predictions on identical source models",
-  "config_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/configs/compare_forward_py_vs_fo/whittier_sources.json",
+  "config_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/configs/whittier_sources.json",
   "data_file": "/home/samuele/projects/ea_for_inversion_for_Mugello/data/whittier_narrow/ca100187pq-ok1.idl",
   "fortran_source": "fortran_part/fortran_code/pqu7v2.f",
   "source_reference": "Pettenati and Sirovich, BSSA-WiNa.pdf, Table 3. M0 values are converted from 1.9e18 N m to 1.9e25 dyne cm.",

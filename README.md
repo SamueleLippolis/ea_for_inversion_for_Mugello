@@ -10,9 +10,12 @@ So, we have $f$ and $\bold{y^{obs}}$ and we want to get $\bold x$, so we do
 $$
 \min_{x}  \sum_{y^{obs}} (f(x) - y^{obs} )^2
 $$
-This is an optimization problem that we perform using a genetic algorithm (GA) followed by a niching genetic algorithm (NGA), and a particle swarm optimizer (PSO). 
+This is an optimization problem that we perform using a genetic algorithm (GA), a niching genetic algorithm (NGA), or a particle swarm optimizer (PSO).
 
 # Repo description and how to use  
+
+## Notation (read me!)
+If you want to read rapidly the README to run your experiment, you will simply need to see, configure and repeat the instructions or the files in the "dot lists" that appear though the README.
 
 ## Compare Python and Fortran forward models
 
@@ -24,8 +27,31 @@ How to use:
 - Run `python3 scripts/compare_forward_py_vs_fo.py`
 
 It evaluates the 14 Whittier
-source models in `configs/compare_forward_py_vs_fo/whittier_sources.json` with
+source models in `configs/whittier_sources.json` with
 both implementations at the same 186 observation sites. The script writes
 the results to `results/comparison_forward_py_vs_fo.json`.
 
-## ...
+## Run an inversion
+
+Firstly, you have to choose the dataset you want to use and the inversion algorithm. \
+The possible dataset are data/colline_pisane OR data/whittier_narrow. \
+The possibile inversion algorithm are GA, NGA, and PSO.
+
+Let assume you want to use NGA on Colline Pisane. Then, set 
+- configs/colline_bounds: you can define the intervals of the research space 
+- configs/nga: you can set the parameters of the algorithm NGA 
+
+At this point you can run 
+- python3 scripts/run_nga.py --config/colline_bounds
+
+Each script loads its algorithm settings from `configs/ga.json`, `configs/nga.json`,
+or `configs/pso.json`. Without `--config`, all three use `configs/whittier_bounds.json`
+and the Whittier Narrow observations. `--config colline_bounds` and
+`--config/colline_bounds` are equivalent. 
+
+
+Optional overrides are `--seed`, `--population` and `--generations` for GA/NGA,
+`--demes` for NGA, and `--swarm-size` and `--iterations` for PSO. For example:
+
+Each run creates a unique experiment folder within reports/colline/nga.
+

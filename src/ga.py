@@ -1,82 +1,14 @@
-"""Integer coded GA followed by a distance niching GA for source inversion.
+"""Integer-coded genetic algorithm and genetic operators used by NGA.
 
-The evolutionary steps follow ``pgakfdeme9.f``. Search bounds and gene steps
-are explicit so this can use the independent source parameters of the Python
-forward model rather than the Fortran program's event-specific moment/length
-coupling.
+The evolutionary steps follow ``pgakfdeme9.f``.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
-from decimal import Decimal
-import math
-import random
 from typing import Callable
 
-from .forward_model import IntensityObservation, SourceModelParameters, evaluate_forward_model
-
-
-PARAMETERS = (
-    "latitude", "longitude", "strike", "rake", "dip", "depth",
-    "length_plus", "length_minus", "mach_plus", "mach_minus",
-    "s_velocity", "seismic_moment",
-)
-Genome = tuple[int, ...]
-
-
-@dataclass(frozen=True)
-class Gene:
-    name: str
-    lower: float
-    upper: float
-    step: float
-
-    def __post_init__(self) -> None:
-        lo, hi, step = map(lambda x: Decimal(str(x)),
-                           (self.lower, self.upper, self.step))
-        if step <= 0 or hi < lo or (hi - lo) % step != 0:
-            raise ValueError(f"{self.name}: bounds must contain whole positive steps")
-
-    @property
-    def maximum_index(self) -> int:
-        return int((Decimal(str(self.upper)) - Decimal(str(self.lower))) /
-                   Decimal(str(self.step)))
-
-    def decode(self, index: int) -> float:
-        if not 0 <= index <= self.maximum_index:
-            raise ValueError(f"{self.name}: gene index out of bounds: {index}")
-        return float(Decimal(str(self.lower)) + index * Decimal(str(self.step)))
-
-
-@dataclass(frozen=True)
-class SearchSpace:
-    genes: tuple[Gene, ...]
-    fixed: dict
-
-    def __post_init__(self) -> None:
-        names = tuple(gene.name for gene in self.genes)
-        if names != PARAMETERS:
-            raise ValueError(f"genes must be ordered as {PARAMETERS}")
-        if "samples" not in self.fixed or "sampling_interval" not in self.fixed:
-            raise ValueError("fixed values must include samples and sampling_interval")
-
-    def decode(self, genome: Genome) -> SourceModelParameters:
-        if len(genome) != len(self.genes):
-            raise ValueError("genome length does not match search space")
-        values = {gene.name: gene.decode(index)
-                  for gene, index in zip(self.genes, genome)}
-        return SourceModelParameters(**values, **self.fixed)
-
-    def random_genome(self, rng: random.Random) -> Genome:
-        return tuple(rng.randint(0, gene.maximum_index) for gene in self.genes)
-
-    def distance(self, left: Genome, right: Genome) -> float:
-        """Mean absolute gene distance normalized by each explored range."""
-        terms = [abs(a - b) / gene.maximum_index
-                 for a, b, gene in zip(left, right, self.genes)
-                 if gene.maximum_index]
-        return sum(terms) / len(self.genes)
+from .inversion import Genome, Individual, InversionSearch
 
 
 @dataclass(frozen=True)
@@ -99,40 +31,13 @@ class EvolutionSettings:
             raise ValueError("restart_after must be nonnegative")
 
 
-@dataclass(frozen=True)
-class Individual:
-    genome: Genome
-    residual: float
-
-
-class EvolutionSearch:
-    def __init__(self, space: SearchSpace,
-                 observations: tuple[IntensityObservation, ...],
-                 intensity_law: int, seed: int):
-        self.space = space
-        self.observations = observations
-        self.intensity_law = intensity_law
-        self.rng = random.Random(seed)
-        self.cache: dict[Genome, float] = {}
-
-    def evaluate(self, genome: Genome) -> Individual:
-        if genome not in self.cache:
-            model = self.space.decode(genome)
-            try:
-                residual = evaluate_forward_model(
-                    model, self.observations, intensity_law=self.intensity_law).residual
-            except ValueError:
-                residual = math.inf
-            self.cache[genome] = residual
-        return Individual(genome, self.cache[genome])
-
+class GeneticSearch(InversionSearch):
     def _unique(self, genome: Genome, used: set[Genome],
                 other_demes: tuple[tuple[Individual, ...], ...],
                 radius: float) -> bool:
         if genome in used:
             return False
-        return all(self.space.distance(genome, individual.genome) >= radius
-                   for deme in other_demes for individual in deme)
+        return True
 
     def _repair(self, genome: Genome, used: set[Genome],
                 other_demes: tuple[tuple[Individual, ...], ...],
@@ -228,36 +133,24 @@ class EvolutionSearch:
                 genomes.append(child)
         return self._rank(genomes)
 
-    def run(self, settings: EvolutionSettings, demes: int = 1,
-            radius: float = 0.0,
+    def run(self, settings: EvolutionSettings,
             progress: Callable[[int, int, float], None] | None = None
             ) -> tuple[tuple[Individual, ...], ...]:
-        if demes < 1 or radius < 0 or radius > 1:
-            raise ValueError("demes must be positive and radius must be in [0, 1]")
-        populations: list[tuple[Individual, ...]] = []
-        best_seen: list[float] = []
-        stagnant: list[int] = []
-        for deme in range(demes):
-            population = self._population(settings.population_size,
-                                          tuple(populations), radius)
-            populations.append(population)
-            best_seen.append(population[0].residual)
-            stagnant.append(0)
-            if progress:
-                progress(0, deme + 1, population[0].residual)
+        population = self._population(settings.population_size, (), 0.0)
+        best_seen = population[0].residual
+        stagnant = 0
+        if progress:
+            progress(0, 1, population[0].residual)
         for generation in range(1, settings.generations + 1):
-            for deme in range(demes):
-                population = self._next_generation(
-                    populations[deme], settings, tuple(populations[:deme]), radius)
-                if population[0].residual < best_seen[deme]:
-                    best_seen[deme] = population[0].residual
-                    stagnant[deme] = 0
-                else:
-                    stagnant[deme] += 1
-                if settings.restart_after and stagnant[deme] >= settings.restart_after:
-                    population = self._restart(population, tuple(populations[:deme]), radius)
-                    stagnant[deme] = 0
-                populations[deme] = population
-                if progress:
-                    progress(generation, deme + 1, population[0].residual)
-        return tuple(populations)
+            population = self._next_generation(population, settings, (), 0.0)
+            if population[0].residual < best_seen:
+                best_seen = population[0].residual
+                stagnant = 0
+            else:
+                stagnant += 1
+            if settings.restart_after and stagnant >= settings.restart_after:
+                population = self._restart(population, (), 0.0)
+                stagnant = 0
+            if progress:
+                progress(generation, 1, population[0].residual)
+        return (population,)

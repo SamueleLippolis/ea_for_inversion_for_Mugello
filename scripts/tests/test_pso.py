@@ -2,11 +2,11 @@ from pathlib import Path
 import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 
-from earthquake_forward_model.inversion import Gene, Individual, PARAMETERS, SearchSpace
-from earthquake_forward_model.pso import ParticleSwarmSearch, SwarmSettings
+from src.inversion import Gene, Individual, PARAMETERS, SearchSpace
+from src.pso import ParticleSwarmSearch, SwarmSettings
 
 
 class QuadraticSwarm(ParticleSwarmSearch):

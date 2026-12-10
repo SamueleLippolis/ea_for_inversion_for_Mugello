@@ -1,0 +1,73 @@
+{
+  "dataset": "colline",
+  "data_file": "data/colline_pisane/liv1846-n108.txt",
+  "intensity_law": 2,
+  "forward_settings": {
+    "samples": 512,
+    "sampling_interval": 0.05,
+    "intensity_rounding": "nearest",
+    "near_field_geometry": "legacy_longitude"
+  },
+  "bounds": {
+    "latitude": {
+      "lower": 43.45,
+      "upper": 43.5,
+      "step": 0.01
+    },
+    "longitude": {
+      "lower": 10.5,
+      "upper": 10.6,
+      "step": 0.01
+    },
+    "strike": {
+      "lower": 340,
+      "upper": 359,
+      "step": 1
+    },
+    "rake": {
+      "lower": 70,
+      "upper": 89,
+      "step": 1
+    },
+    "dip": {
+      "lower": 40,
+      "upper": 50,
+      "step": 1
+    },
+    "depth": {
+      "lower": 8,
+      "upper": 10,
+      "step": 0.1
+    },
+    "length_plus": {
+      "lower": 10,
+      "upper": 16,
+      "step": 0.1
+    },
+    "length_minus": {
+      "lower": 10,
+      "upper": 16,
+      "step": 0.1
+    },
+    "mach_plus": {
+      "lower": 0.5,
+      "upper": 0.58,
+      "step": 0.01
+    },
+    "mach_minus": {
+      "lower": -0.58,
+      "upper": -0.5,
+      "step": 0.01
+    },
+    "s_velocity": {
+      "lower": 3.66,
+      "upper": 3.72,
+      "step": 0.01
+    },
+    "seismic_moment": {
+      "lower": 1e+24,
+      "upper": 3e+24,
+      "step": 1e+22
+    }
+  }
+}

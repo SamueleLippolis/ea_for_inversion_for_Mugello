@@ -3,10 +3,10 @@ from pathlib import Path
 import sys
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
 
-from earthquake_forward_model import (
+from src import (
     SourceModelParameters,
     evaluate_forward_model,
     load_intensity_observations,

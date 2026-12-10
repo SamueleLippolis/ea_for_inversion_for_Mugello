@@ -8,9 +8,9 @@ import json
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 
-from earthquake_forward_model import (
+from src import (
     SourceModelParameters,
     evaluate_forward_model,
     load_intensity_observations,
@@ -21,17 +21,19 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--config", type=Path,
-        default=ROOT / "configs/colline_pisane/colline_pisane_forward_model.json")
+        default=ROOT / "configs/whittier_sources.json")
     parser.add_argument(
         "--output", type=Path,
-        default=ROOT / "results/colline_pisane/colline_pisane_forward_model.csv")
+        default=ROOT / "results/whittier/forward_model.csv")
     args = parser.parse_args()
     config = json.loads(args.config.read_text())
     data_path = Path(config["data_file"])
     if not data_path.is_absolute():
         data_path = ROOT / data_path
+    model = config["model"] if "model" in config else (
+        config["models"][0]["model"] | config.get("forward_settings", {}))
     result = evaluate_forward_model(
-        SourceModelParameters(**config["model"]),
+        SourceModelParameters(**model),
         load_intensity_observations(data_path),
         intensity_law=config.get("intensity_law", 2))
     args.output.parent.mkdir(parents=True, exist_ok=True)

@@ -13,9 +13,9 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT))
 
-from earthquake_forward_model import (
+from src import (
     SourceModelParameters,
     evaluate_forward_model,
     load_intensity_observations,
@@ -85,7 +85,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--config", type=Path,
-        default=ROOT / "configs/compare_forward_py_vs_fo/whittier_sources.json")
+        default=ROOT / "configs/whittier_sources.json")
     parser.add_argument(
         "--output", type=Path,
         default=ROOT / "results/comparison_forward_py_vs_fo.json")
