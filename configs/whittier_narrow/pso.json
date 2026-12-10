@@ -49,13 +49,13 @@
       "step": 0.1
     },
     "mach_plus": {
-      "lower": 0.6, 
-      "upper": 0.90,
+      "lower": 0.64, 
+      "upper": 0.76,
       "step": 0.01
     },
     "mach_minus": {
-      "lower": -0.90,
-      "upper": -0.60,
+      "lower": -0.76,
+      "upper": -0.64,
       "step": 0.01
     },
     "s_velocity": {
