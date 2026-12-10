@@ -1,0 +1,265 @@
+{
+  "data_file": "data/whittier_narrow/ca100187pq-ok1.idl",
+  "intensity_law": 2,
+  "forward_settings": {
+    "samples": 512,
+    "sampling_interval": 0.05,
+    "intensity_rounding": "truncate",
+    "near_field_geometry": "latitude"
+  },
+  "source_reference": "Pettenati and Sirovich, BSSA-WiNa.pdf, Table 3. M0 values are converted from 1.9e18 N m to 1.9e25 dyne cm.",
+  "models": [
+    {
+      "name": "site-intensity absolute-variance minimum",
+      "basis": "Table 3, first inversion column",
+      "model": {
+        "latitude": 34.04,
+        "longitude": -118.10,
+        "strike": 260,
+        "rake": 100,
+        "dip": 44,
+        "depth": 17,
+        "length_plus": 4,
+        "length_minus": 3,
+        "mach_plus": 0.73,
+        "mach_minus": -0.73,
+        "s_velocity": 3.31,
+        "seismic_moment": 1.9e25
+      }
+    },
+    {
+      "name": "tessellated-intensity absolute-variance minimum",
+      "basis": "Table 3, second inversion column",
+      "model": {
+        "latitude": 34.05,
+        "longitude": -118.10,
+        "strike": 256,
+        "rake": 98,
+        "dip": 42,
+        "depth": 18,
+        "length_plus": 3,
+        "length_minus": 3,
+        "mach_plus": 0.75,
+        "mach_minus": -0.75,
+        "s_velocity": 3.30,
+        "seismic_moment": 1.9e25
+      }
+    },
+    {
+      "name": "site-intensity strike sensitivity positive",
+      "basis": "Table 3 first column: strike 260 + 17 degrees",
+      "model": {
+        "latitude": 34.04,
+        "longitude": -118.10,
+        "strike": 277,
+        "rake": 100,
+        "dip": 44,
+        "depth": 17,
+        "length_plus": 4,
+        "length_minus": 3,
+        "mach_plus": 0.73,
+        "mach_minus": -0.73,
+        "s_velocity": 3.31,
+        "seismic_moment": 1.9e25
+      }
+    },
+    {
+      "name": "site-intensity strike sensitivity negative",
+      "basis": "Table 3 first column: strike 260 - 32 degrees",
+      "model": {
+        "latitude": 34.04,
+        "longitude": -118.10,
+        "strike": 228,
+        "rake": 100,
+        "dip": 44,
+        "depth": 17,
+        "length_plus": 4,
+        "length_minus": 3,
+        "mach_plus": 0.73,
+        "mach_minus": -0.73,
+        "s_velocity": 3.31,
+        "seismic_moment": 1.9e25
+      }
+    },
+    {
+      "name": "site-intensity dip sensitivity positive",
+      "basis": "Table 3 first column: dip 44 + 9 degrees",
+      "model": {
+        "latitude": 34.04,
+        "longitude": -118.10,
+        "strike": 260,
+        "rake": 100,
+        "dip": 53,
+        "depth": 17,
+        "length_plus": 4,
+        "length_minus": 3,
+        "mach_plus": 0.73,
+        "mach_minus": -0.73,
+        "s_velocity": 3.31,
+        "seismic_moment": 1.9e25
+      }
+    },
+    {
+      "name": "site-intensity dip sensitivity negative",
+      "basis": "Table 3 first column: dip 44 - 10 degrees",
+      "model": {
+        "latitude": 34.04,
+        "longitude": -118.10,
+        "strike": 260,
+        "rake": 100,
+        "dip": 34,
+        "depth": 17,
+        "length_plus": 4,
+        "length_minus": 3,
+        "mach_plus": 0.73,
+        "mach_minus": -0.73,
+        "s_velocity": 3.31,
+        "seismic_moment": 1.9e25
+      }
+    },
+    {
+      "name": "site-intensity rake sensitivity positive",
+      "basis": "Table 3 first column: rake 100 + 14 degrees",
+      "model": {
+        "latitude": 34.04,
+        "longitude": -118.10,
+        "strike": 260,
+        "rake": 114,
+        "dip": 44,
+        "depth": 17,
+        "length_plus": 4,
+        "length_minus": 3,
+        "mach_plus": 0.73,
+        "mach_minus": -0.73,
+        "s_velocity": 3.31,
+        "seismic_moment": 1.9e25
+      }
+    },
+    {
+      "name": "site-intensity rake sensitivity negative",
+      "basis": "Table 3 first column: rake 100 - 16 degrees",
+      "model": {
+        "latitude": 34.04,
+        "longitude": -118.10,
+        "strike": 260,
+        "rake": 84,
+        "dip": 44,
+        "depth": 17,
+        "length_plus": 4,
+        "length_minus": 3,
+        "mach_plus": 0.73,
+        "mach_minus": -0.73,
+        "s_velocity": 3.31,
+        "seismic_moment": 1.9e25
+      }
+    },
+    {
+      "name": "site-intensity latitude sensitivity positive",
+      "basis": "Table 3 first column: latitude 34.04 + 0.03 degrees",
+      "model": {
+        "latitude": 34.07,
+        "longitude": -118.10,
+        "strike": 260,
+        "rake": 100,
+        "dip": 44,
+        "depth": 17,
+        "length_plus": 4,
+        "length_minus": 3,
+        "mach_plus": 0.73,
+        "mach_minus": -0.73,
+        "s_velocity": 3.31,
+        "seismic_moment": 1.9e25
+      }
+    },
+    {
+      "name": "site-intensity latitude sensitivity negative",
+      "basis": "Table 3 first column: latitude 34.04 - 0.05 degrees",
+      "model": {
+        "latitude": 33.99,
+        "longitude": -118.10,
+        "strike": 260,
+        "rake": 100,
+        "dip": 44,
+        "depth": 17,
+        "length_plus": 4,
+        "length_minus": 3,
+        "mach_plus": 0.73,
+        "mach_minus": -0.73,
+        "s_velocity": 3.31,
+        "seismic_moment": 1.9e25
+      }
+    },
+    {
+      "name": "site-intensity longitude sensitivity positive",
+      "basis": "Table 3 first column: longitude -118.10 + 0.06 degrees",
+      "model": {
+        "latitude": 34.04,
+        "longitude": -118.04,
+        "strike": 260,
+        "rake": 100,
+        "dip": 44,
+        "depth": 17,
+        "length_plus": 4,
+        "length_minus": 3,
+        "mach_plus": 0.73,
+        "mach_minus": -0.73,
+        "s_velocity": 3.31,
+        "seismic_moment": 1.9e25
+      }
+    },
+    {
+      "name": "site-intensity longitude sensitivity negative",
+      "basis": "Table 3 first column: longitude -118.10 - 0.10 degrees",
+      "model": {
+        "latitude": 34.04,
+        "longitude": -118.20,
+        "strike": 260,
+        "rake": 100,
+        "dip": 44,
+        "depth": 17,
+        "length_plus": 4,
+        "length_minus": 3,
+        "mach_plus": 0.73,
+        "mach_minus": -0.73,
+        "s_velocity": 3.31,
+        "seismic_moment": 1.9e25
+      }
+    },
+    {
+      "name": "site-intensity depth sensitivity positive",
+      "basis": "Table 3 first column: depth 17 + 7 km",
+      "model": {
+        "latitude": 34.04,
+        "longitude": -118.10,
+        "strike": 260,
+        "rake": 100,
+        "dip": 44,
+        "depth": 24,
+        "length_plus": 4,
+        "length_minus": 3,
+        "mach_plus": 0.73,
+        "mach_minus": -0.73,
+        "s_velocity": 3.31,
+        "seismic_moment": 1.9e25
+      }
+    },
+    {
+      "name": "site-intensity depth sensitivity negative",
+      "basis": "Table 3 first column: depth 17 - 5 km",
+      "model": {
+        "latitude": 34.04,
+        "longitude": -118.10,
+        "strike": 260,
+        "rake": 100,
+        "dip": 44,
+        "depth": 12,
+        "length_plus": 4,
+        "length_minus": 3,
+        "mach_plus": 0.73,
+        "mach_minus": -0.73,
+        "s_velocity": 3.31,
+        "seismic_moment": 1.9e25
+      }
+    }
+  ]
+}
