@@ -8,7 +8,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable
 
-from .inversion import Genome, Individual, InversionSearch
+from .inversion import Genome, Individual, InversionSearch, validate_evaluation_budget
 
 
 @dataclass(frozen=True)
@@ -19,8 +19,10 @@ class EvolutionSettings:
     crossover_probability: float = 0.9
     mutation_probability: float = 0.06
     restart_after: int = 10
+    max_fitness_evaluations: int | None = None
 
     def __post_init__(self) -> None:
+        validate_evaluation_budget(self.max_fitness_evaluations)
         if self.population_size < 4 or self.generations < 0:
             raise ValueError("population_size must be >= 4 and generations >= 0")
         if not 2 <= self.replacement_count <= self.population_size - 1:
@@ -72,7 +74,13 @@ class GeneticSearch(InversionSearch):
         return self._rank(genomes)
 
     def _rank(self, genomes: list[Genome]) -> tuple[Individual, ...]:
-        return tuple(sorted((self.evaluate(genome) for genome in genomes),
+        evaluated = []
+        for genome in genomes:
+            if self.budget_reached:
+                break
+            evaluated.append(self.evaluate(genome))
+        self._last_batch_complete = len(evaluated) == len(genomes)
+        return tuple(sorted(evaluated,
                             key=lambda individual: (individual.residual, individual.genome)))
 
     def _parent(self, population: tuple[Individual, ...]) -> Genome:
@@ -136,21 +144,27 @@ class GeneticSearch(InversionSearch):
     def run(self, settings: EvolutionSettings,
             progress: Callable[[int, int, float], None] | None = None
             ) -> tuple[tuple[Individual, ...], ...]:
+        self._begin_run(settings.max_fitness_evaluations)
         population = self._population(settings.population_size, (), 0.0)
+        self.initialization_complete = self._last_batch_complete
         best_seen = population[0].residual
         stagnant = 0
         if progress:
             progress(0, 1, population[0].residual)
-        for generation in range(1, settings.generations + 1):
+        for generation in self._steps(settings.generations, 'generations'):
             population = self._next_generation(population, settings, (), 0.0)
             if population[0].residual < best_seen:
                 best_seen = population[0].residual
                 stagnant = 0
             else:
                 stagnant += 1
-            if settings.restart_after and stagnant >= settings.restart_after:
+            if (not self.budget_reached and settings.restart_after
+                    and stagnant >= settings.restart_after):
                 population = self._restart(population, (), 0.0)
                 stagnant = 0
             if progress:
                 progress(generation, 1, population[0].residual)
+            if not self._last_batch_complete:
+                break
+        self._finish_run(settings.generations, 'generations')
         return (population,)

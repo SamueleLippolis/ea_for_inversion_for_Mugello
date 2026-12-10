@@ -7,7 +7,7 @@ import math
 from typing import Callable
 
 from .forward_model import IntensityObservation
-from .inversion import InversionSearch, Genome, Individual, SearchSpace
+from .inversion import InversionSearch, Genome, Individual, SearchSpace, validate_evaluation_budget
 
 
 @dataclass(frozen=True)
@@ -18,8 +18,10 @@ class SwarmSettings:
     cognitive_weight: float = 1.5
     social_weight: float = 1.5
     maximum_velocity_fraction: float = 0.2
+    max_fitness_evaluations: int | None = None
 
     def __post_init__(self) -> None:
+        validate_evaluation_budget(self.max_fitness_evaluations)
         if self.swarm_size < 2 or self.iterations < 0:
             raise ValueError("swarm_size must be >= 2 and iterations nonnegative")
         if any(not math.isfinite(value) or value < 0 for value in (
@@ -54,6 +56,7 @@ class ParticleSwarmSearch(InversionSearch):
 
     def run(self, settings: SwarmSettings,
             progress: Callable[[int, float], None] | None = None) -> Individual:
+        self._begin_run(settings.max_fitness_evaluations)
         particles = []
         global_best: Individual | None = None
         global_best_position: list[float] | None = None
@@ -67,12 +70,15 @@ class ParticleSwarmSearch(InversionSearch):
             if global_best is None or evaluation.residual < global_best.residual:
                 global_best = evaluation
                 global_best_position = position.copy()
+            if self.budget_reached:
+                break
 
+        self.initialization_complete = len(particles) == settings.swarm_size
         assert global_best is not None and global_best_position is not None
         if progress:
             progress(0, global_best.residual)
 
-        for iteration in range(1, settings.iterations + 1):
+        for iteration in self._steps(settings.iterations, 'iterations'):
             next_positions = []
             for particle in particles:
                 new_position = []
@@ -95,6 +101,7 @@ class ParticleSwarmSearch(InversionSearch):
                     new_velocity.append(velocity)
                 next_positions.append((new_position, new_velocity))
 
+            evaluated_particles = 0
             for particle, (position, velocity) in zip(particles, next_positions):
                 particle.position = position
                 particle.velocity = velocity
@@ -105,7 +112,13 @@ class ParticleSwarmSearch(InversionSearch):
                 if evaluation.residual < global_best.residual:
                     global_best = evaluation
                     global_best_position = position.copy()
+                evaluated_particles += 1
+                if self.budget_reached:
+                    break
             if progress:
                 progress(iteration, global_best.residual)
+            if evaluated_particles < len(particles):
+                break
 
+        self._finish_run(settings.iterations, 'iterations')
         return global_best

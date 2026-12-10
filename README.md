@@ -42,16 +42,11 @@ Let assume you want to use NGA on Colline Pisane. Then, set
 - configs/nga: you can set the parameters of the algorithm NGA 
 
 At this point you can run 
-- python3 scripts/run_nga.py --config/colline_bounds
+- python3 scripts/run_nga.py --config colline_bounds --name samuele_run
 
 Each script loads its algorithm settings from `configs/ga.json`, `configs/nga.json`,
 or `configs/pso.json`. Without `--config`, all three use `configs/whittier_bounds.json`
 and the Whittier Narrow observations. `--config colline_bounds` and
 `--config/colline_bounds` are equivalent. 
 
-
-Optional overrides are `--seed`, `--population` and `--generations` for GA/NGA,
-`--demes` for NGA, and `--swarm-size` and `--iterations` for PSO. For example:
-
-Each run creates a unique experiment folder within reports/colline/nga.
-
+Each run creates a unique experiment folder within `results/colline_pisane/nga/TIMESTAMP_nga_samuele_run`.

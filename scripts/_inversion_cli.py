@@ -7,14 +7,13 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import sys
-from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from src import load_intensity_observations
 from src.ga import EvolutionSettings, GeneticSearch
-from src.inversion import Gene, PARAMETERS, SearchSpace
+from src.inversion import Gene, PARAMETERS, SearchSpace, validate_evaluation_budget
 from src.nga import NichingGeneticSearch
 from src.pso import ParticleSwarmSearch, SwarmSettings
 
@@ -33,13 +32,25 @@ def config_path(value: str) -> Path:
     raise ValueError(f'configuration not found: {value}')
 
 
+def run_name(value: str) -> str:
+    if (not value.strip() or '/' in value or '\\' in value
+            or not value.isprintable() or len(value.encode('utf-8')) > 200):
+        raise argparse.ArgumentTypeError(
+            'name must be nonempty, at most 200 UTF-8 bytes, without path separators or control characters')
+    return value
+
+
 def parse_args(algorithm: str, argv: list[str] | None = None):
     parser = argparse.ArgumentParser(description=f'Run {algorithm.upper()} inversion.')
     parser.add_argument('--config', default='whittier_bounds',
                         help='dataset and bounds JSON (default: whittier_bounds)')
     parser.add_argument('--output', type=Path,
                         help='parent directory for unique experiment folders')
+    parser.add_argument('--name', type=run_name,
+                        help='optional run name appended after the timestamp and algorithm')
     parser.add_argument('--seed', type=int, help='override the random seed')
+    parser.add_argument('--max-fitness-evaluations', default=argparse.SUPPRESS,
+                        help='positive evaluation budget, or null to use generations/iterations')
     if algorithm == 'pso':
         parser.add_argument('--swarm-size', type=int)
         parser.add_argument('--iterations', type=int)
@@ -58,7 +69,7 @@ def parse_args(algorithm: str, argv: list[str] | None = None):
 
 
 def save_experiment(parent: Path, algorithm: str, config: dict,
-                    bounds: dict, report: dict) -> Path:
+                    bounds: dict, report: dict, name: str | None = None) -> Path:
     """Reserve a unique folder, then save the report and effective configs."""
     payloads = {
         'report.json': json.dumps(report, indent=2, allow_nan=False) + '\n',
@@ -68,7 +79,8 @@ def save_experiment(parent: Path, algorithm: str, config: dict,
     parent.mkdir(parents=True, exist_ok=True)
     while True:
         timestamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-        destination = parent / f'{timestamp}_{uuid4().hex[:8]}_{algorithm}'
+        suffix = f'_{name}' if name is not None else ''
+        destination = parent / f'{timestamp}_{algorithm}{suffix}'
         try:
             destination.mkdir()
             break
@@ -85,6 +97,11 @@ def main(algorithm: str, argv: list[str] | None = None) -> Path:
     try:
         bounds_path = config_path(args.config)
         config = json.loads(algorithm_path.read_text())
+        config.setdefault('max_fitness_evaluations', None)
+        if hasattr(args, 'max_fitness_evaluations'):
+            value = args.max_fitness_evaluations
+            config['max_fitness_evaluations'] = None if value.lower() in ('null', 'none') else int(value)
+        validate_evaluation_budget(config['max_fitness_evaluations'])
         bounds = json.loads(bounds_path.read_text())
         if bounds['dataset'] not in ('colline', 'whittier'):
             raise ValueError('dataset must be colline or whittier')
@@ -102,13 +119,13 @@ def main(algorithm: str, argv: list[str] | None = None) -> Path:
         if algorithm == 'pso':
             settings = SwarmSettings(**{key: config[key] for key in (
                 'swarm_size', 'iterations', 'inertia_weight', 'cognitive_weight',
-                'social_weight', 'maximum_velocity_fraction')})
+                'social_weight', 'maximum_velocity_fraction', 'max_fitness_evaluations')})
         else:
             settings = EvolutionSettings(
                 config['population_size'], config['generations'],
                 max(2, round(config['population_size'] * config['replacement_fraction'])),
                 config['crossover_probability'], config['mutation_probability'],
-                config['restart_after'])
+                config['restart_after'], config['max_fitness_evaluations'])
             if algorithm == 'nga' and (config['demes'] < 1 or not 0 <= config['niche_radius'] <= 1):
                 raise ValueError('demes must be positive and niche_radius must be in [0, 1]')
         data_path = Path(bounds['data_file'])
@@ -145,14 +162,22 @@ def main(algorithm: str, argv: list[str] | None = None) -> Path:
                    for index, population in enumerate(populations, 1)]
     report = {
         'algorithm': algorithm, 'dataset': bounds['dataset'],
+        'name': args.name,
         'configuration': str(algorithm_path), 'bounds_configuration': str(bounds_path),
         'data_file': str(data_path), 'seed': config['seed'],
         'settings': vars(settings),
+        'max_fitness_evaluations': settings.max_fitness_evaluations,
+        'fitness_evaluations': search.fitness_evaluations,
+        'stop_reason': search.stop_reason,
+        'initialization_complete': search.initialization_complete,
         'algorithm_config': config, 'bounds_config': bounds,
         'unique_forward_evaluations': len(search.cache),
         algorithm: summary, 'history': history,
     }
+    unit = 'iterations' if algorithm == 'pso' else 'generations'
+    report[f'completed_{unit}'] = search.completed_steps
+    report[f'started_{unit}'] = search.started_steps
     parent = args.output if args.output is not None else ROOT / 'results' / bounds['dataset'] / algorithm
-    report_path = save_experiment(parent, algorithm, config, bounds, report)
+    report_path = save_experiment(parent, algorithm, config, bounds, report, name=args.name)
     print(f'report: {report_path}')
     return report_path
