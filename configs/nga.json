@@ -2,7 +2,7 @@
   "seed": 333,
   "population_size": 24,
   "generations": 20,
-  "max_fitness_evaluations": 100,
+  "max_fitness_evaluations": null,
   "replacement_fraction": 0.2,
   "crossover_probability": 0.9,
   "mutation_probability": 0.06,
