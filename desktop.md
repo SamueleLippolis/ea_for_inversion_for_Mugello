@@ -1,35 +1,50 @@
-Vorrei fare un refacturing del codice. 
-Di seguito ti lascio:
-- idea generale
-- richiesta specifica: richieste esplicite divise per ogni folder 
-- cosa non fare 
+## Overview 
+Ti chiedero delle piccole correzioni al prompt di prima e delle funzionalità per creare plot dei risultati.
 
-## Idea generale:
-- utilizzare il codice, quindi gli algoritmi e la logica già definita 
-- strutturare in modo gerarchico e più semplice la repo seguendo le linee ti darò
+## Piccola correzzione alle cose di prima
+Decimali di tempo e metriche di diversità:
+Vorrei modificassi il modo in cui l'elapsed time e la diversity viene riportata nel report. Vale sia per il risultato finale dell'esperimento ma anche quelli in history.
+Vorrei i decimali salvati del tempo fossero solo 2, mentre vorrei che i decimali della diversità fossero solo 4. Nel caso NGA vorrei la intra e e inter diversity siano anche quelle salvate con solo 4 decimali. 
 
-## Richiesta specifica
-### configs/
-Qui vorrei non avessi folder interni come "colline_pisane" e "whittier_narrow". 
-Vorrei che da i json interni a "colline_pisane" e "whittier_narrow" tu estraessi informazioni per creare i seguenti json direttamente dentro configs/:
-- ga: configura ga (va bene per qualsiasi dataset a cui venga applicato)
-- nga: configura nga (va bene per qualsiasi dataset a cui venga applicato)
-- pso: configura pso (va bene per qualsiasi dataset a cui venga applicato)
-- colline_bounds: gli intervalli dello spazio di ricerca per colline pisane (che attualmente sono scritti dentro la configurazione di configs/colline_pisane/ga_nga.json e configs/colline_pisane/pso.json)
-- whittier_bounds: gli intervalli dello spazio di ricerca per whittier (che attualmente sono scritti dentro la configurazione di configs/whittier_narrow/ga_nga.json e configs/whittier_narrow/pso.json)
+Posizionamento nel report NGA:
+Attualmente nel report NGA, in history le metriche sono slavate con il segeunte ordine: pop_diveristy, inter, time, intra. Vorrei l'ordina fosse invece pop_diversity, inter, intra, time.
 
-### scripts/
-- run_ga_nga vorrei lo separi creando due diversi run_ga e run_nga per i due rispettivi algoritmi
-- per quanto riguarda run_pso e i due nuovi run_ga e run_nga vorrei possano essere chiamati come 'python3 run_nga --config/colline_bounds'. Quindi, run_nga sa che di default deve prendere configs/nga siccome lì hai i parametri di nga, ma poi da terminal gli puoi specificare su quale dataset vuoi lavorare (per selezionare dataset e bounds) usando --config/colline_bounds. Vorrei che se non viene specificato nulla, allora i bounds scelti da config e il dataset scelto dai dati siano quelli di Whittier_Narrow. 
+Aggiungere la diversità finale in ogni algoritmo:
+Nel report di ognun odei tre algoritmi, nella parte dei risultati complessivi dopo run, residual e distinct_high_quality_solutions tu inserissi anche la diversità all'ultima generazione riportata.
 
-### src/
-- inversion.py ha sia funzioni utili a tutti gli algoritmi di inversione, sia funzioni specifiche di ga e nga: vorrei che separi creando tre file: inversion.py (che è comune a tutti in quanto riguarda l'inversione), ga (solo per ga), nga (solo per nga). Ricordo che abbiamo già pso in src, quindi li non serve toccare secondo me. 
+## Descrizione grafici
+**1. Algorithm dynamics plot**
 
-### results/
-- vorrei creassi due folder interni: "colline" e "whittier". Dentro ciascun folder vorrei ci siano 3 folder: "pso", "ga", "nga" (il motivo è che, ad esempio, vorrei fare piu run di pso per whittier quindi voglio salvare i risultati di ognuno nel folder reports/whittier/pso)
-- Vorrei che nel singolo esperimento, ad esempio pso per whittier, vengano salvati anche il config di pso e quello di whittier_bounds in modo tale da avere i parametri del modello di inversione e avere i bounds di ricerca specifici. Vorrei inoltre che se dovessi lanciare due volte un algoritmo, diciamo pso, per lo stesso dataest, diciamo whittier, vorrei non sovrascrivesse il file in reports. Quindi, potresti aggiungere un meccanismo di salvataggio del nome che includa nel nome anche una data o un codice univoco, ad esempio 167267816_pso andrebbe bene.
- 
+Questo algoritmo è valido per ogni diverso algoritmo, ma descrive un singolo algoritmo durante un esperimento. Forse dopo sono ambiguo ma specifico qui non voglio che ci siano i risultati dei tre algoritmi qui. 
 
+Create a single figure composed of three line plots, each having the cumulative number of fitness evaluations on the X-axis and a different metric on the Y-axis:
 
-## Cosa non fare 
-Quando di dico che cosa vorrei nel folder, non vuol dire che devi rimuovere o spostare il resto. Rimuovi cose solo se l'ho esplicitato.
+- Best fitness so far.
+- Population diversity.
+- Elapsed time (seconds).
+
+Each subplot should contain one curve per algorithm (GA, NGA, PSO), maintaining consistent colors across subplots and a single legend for the entire figure.
+
+The layout should be customizable through a `layout` parameter:
+- `vertical`: three vertically stacked subplots (3 × 1), sharing the X-axis and having independent Y-axes.
+- `horizontal`: three side-by-side subplots (1 × 3), with the same X-axis scale and independent Y-axes.
+
+**2. NGA diversity dynamics plot**
+
+Create a single line plot, specific to NGA, with the cumulative number of fitness evaluations on the X-axis and three curves on the same Y-axis:
+
+- Population diversity.
+- Mean intra-deme diversity, weighted by deme size.
+- Inter-deme diversity.
+
+The three metrics can share the same Y-axis since they represent distances in the normalized parameter space. The purpose is to visualize how global diversity, within-deme diversity, and between-deme diversity evolve throughout the optimization process.
+
+## Posizionamento
+Config:
+Vorrei in congigs/ creassi un config chimato "plot" in cui ci sono solo due valori uno è "generate_plot" che puù essere true or false. L'altro è "orientation_plot" che puù essere vertical o horyzontal. 
+
+Vorrei i file per i plot siano in src. 
+
+Vorrei ogni scripts usi questa funziona di plot per plottare il/i grafici conseguente al run dell'algoritmo (solo se da confif plot = True). E che il tipo di "Algorithm dynamics plot" dipenda dal parametro del config se è horyzontal o vertical. 
+
+I plot devo essere nel folder del loro esperimento allo stesso livello ad esempio di report, non aggiungerei ulteriori annidamenti di cartelle

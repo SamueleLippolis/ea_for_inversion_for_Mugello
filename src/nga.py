@@ -22,7 +22,8 @@ class NichingGeneticSearch(GeneticSearch):
             ) -> tuple[tuple[Individual, ...], ...]:
         if demes < 1 or radius < 0 or radius > 1:
             raise ValueError("demes must be positive and radius must be in [0, 1]")
-        self._begin_run(settings.max_fitness_evaluations)
+        self._begin_run(settings.max_fitness_evaluations,
+                        settings.quality_reference, settings.quality_tolerance)
         populations: list[tuple[Individual, ...]] = []
         best_seen: list[float] = []
         stagnant: list[int] = []
@@ -32,11 +33,13 @@ class NichingGeneticSearch(GeneticSearch):
             populations.append(population)
             best_seen.append(population[0].residual)
             stagnant.append(0)
-            if progress:
-                progress(0, deme + 1, population[0].residual)
             if self.budget_reached:
                 break
         self.initialization_complete = len(populations) == demes and self._last_batch_complete
+        self._record_deme_metrics(populations)
+        if progress:
+            for deme, population in enumerate(populations, 1):
+                progress(0, deme, population[0].residual)
         for generation in self._steps(settings.generations, 'generations'):
             complete = True
             for deme in range(demes):
@@ -52,11 +55,13 @@ class NichingGeneticSearch(GeneticSearch):
                     population = self._restart(population, tuple(populations[:deme]), radius)
                     stagnant[deme] = 0
                 populations[deme] = population
-                if progress:
-                    progress(generation, deme + 1, population[0].residual)
                 if self.budget_reached:
                     complete = self._last_batch_complete and deme == demes - 1
                     break
+            self._record_deme_metrics(populations)
+            if progress:
+                for index in range(deme + 1):
+                    progress(generation, index + 1, populations[index][0].residual)
             if not complete:
                 break
         self._finish_run(settings.generations, 'generations')

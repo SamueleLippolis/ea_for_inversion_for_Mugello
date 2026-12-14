@@ -8,7 +8,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Callable
 
-from .inversion import Genome, Individual, InversionSearch, validate_evaluation_budget
+from .inversion import (Genome, Individual, InversionSearch, validate_evaluation_budget,
+                        validate_quality_threshold)
 
 
 @dataclass(frozen=True)
@@ -20,9 +21,12 @@ class EvolutionSettings:
     mutation_probability: float = 0.06
     restart_after: int = 10
     max_fitness_evaluations: int | None = None
+    quality_reference: float = 65.0
+    quality_tolerance: float = 5.0
 
     def __post_init__(self) -> None:
         validate_evaluation_budget(self.max_fitness_evaluations)
+        validate_quality_threshold(self.quality_reference, self.quality_tolerance)
         if self.population_size < 4 or self.generations < 0:
             raise ValueError("population_size must be >= 4 and generations >= 0")
         if not 2 <= self.replacement_count <= self.population_size - 1:
@@ -144,11 +148,13 @@ class GeneticSearch(InversionSearch):
     def run(self, settings: EvolutionSettings,
             progress: Callable[[int, int, float], None] | None = None
             ) -> tuple[tuple[Individual, ...], ...]:
-        self._begin_run(settings.max_fitness_evaluations)
+        self._begin_run(settings.max_fitness_evaluations,
+                        settings.quality_reference, settings.quality_tolerance)
         population = self._population(settings.population_size, (), 0.0)
         self.initialization_complete = self._last_batch_complete
         best_seen = population[0].residual
         stagnant = 0
+        self._record_population_metrics([individual.genome for individual in population])
         if progress:
             progress(0, 1, population[0].residual)
         for generation in self._steps(settings.generations, 'generations'):
@@ -162,6 +168,7 @@ class GeneticSearch(InversionSearch):
                     and stagnant >= settings.restart_after):
                 population = self._restart(population, (), 0.0)
                 stagnant = 0
+            self._record_population_metrics([individual.genome for individual in population])
             if progress:
                 progress(generation, 1, population[0].residual)
             if not self._last_batch_complete:

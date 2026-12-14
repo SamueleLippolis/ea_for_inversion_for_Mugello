@@ -40,6 +40,8 @@ The possibile inversion algorithm are GA, NGA, and PSO.
 Let assume you want to use NGA on Colline Pisane. Then, set 
 - configs/colline_bounds: you can define the intervals of the research space 
 - configs/nga: you can set the parameters of the algorithm NGA 
+- configs/nga: set "quality_reference" with the estimated error you want to get and "quality_tolerance" as your tolerance. These two parameters define the metric "quality-diversity" that measures the number of high-quality and diverse solutions you get. 
+- configs/plot: set features of the plots 
 
 At this point you can run 
 - python3 scripts/run_nga.py --config colline_bounds --name samuele_run
@@ -50,3 +52,4 @@ and the Whittier Narrow observations. `--config colline_bounds` and
 `--config/colline_bounds` are equivalent. 
 
 Each run creates a unique experiment folder within `results/colline_pisane/nga/TIMESTAMP_nga_samuele_run`.
+

@@ -7,7 +7,8 @@ import math
 from typing import Callable
 
 from .forward_model import IntensityObservation
-from .inversion import InversionSearch, Genome, Individual, SearchSpace, validate_evaluation_budget
+from .inversion import (InversionSearch, Genome, Individual, SearchSpace,
+                        validate_evaluation_budget, validate_quality_threshold)
 
 
 @dataclass(frozen=True)
@@ -19,9 +20,12 @@ class SwarmSettings:
     social_weight: float = 1.5
     maximum_velocity_fraction: float = 0.2
     max_fitness_evaluations: int | None = None
+    quality_reference: float = 65.0
+    quality_tolerance: float = 5.0
 
     def __post_init__(self) -> None:
         validate_evaluation_budget(self.max_fitness_evaluations)
+        validate_quality_threshold(self.quality_reference, self.quality_tolerance)
         if self.swarm_size < 2 or self.iterations < 0:
             raise ValueError("swarm_size must be >= 2 and iterations nonnegative")
         if any(not math.isfinite(value) or value < 0 for value in (
@@ -56,7 +60,8 @@ class ParticleSwarmSearch(InversionSearch):
 
     def run(self, settings: SwarmSettings,
             progress: Callable[[int, float], None] | None = None) -> Individual:
-        self._begin_run(settings.max_fitness_evaluations)
+        self._begin_run(settings.max_fitness_evaluations,
+                        settings.quality_reference, settings.quality_tolerance)
         particles = []
         global_best: Individual | None = None
         global_best_position: list[float] | None = None
@@ -75,6 +80,7 @@ class ParticleSwarmSearch(InversionSearch):
 
         self.initialization_complete = len(particles) == settings.swarm_size
         assert global_best is not None and global_best_position is not None
+        self._record_population_metrics([particle.position for particle in particles])
         if progress:
             progress(0, global_best.residual)
 
@@ -115,6 +121,7 @@ class ParticleSwarmSearch(InversionSearch):
                 evaluated_particles += 1
                 if self.budget_reached:
                     break
+            self._record_population_metrics([particle.position for particle in particles])
             if progress:
                 progress(iteration, global_best.residual)
             if evaluated_particles < len(particles):

@@ -23,15 +23,21 @@ class InversionCliTest(unittest.TestCase):
             with self.subTest(algorithm=algorithm), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 (root / 'configs').mkdir()
+                plot_config = {'generate_plot': False, 'orientation_plot': 'vertical'}
+                (root / 'configs/plot.json').write_text(json.dumps(plot_config))
                 config = json.loads((ROOT / f'configs/{algorithm}.json').read_text())
                 config['max_fitness_evaluations'] = 1
+                config['quality_reference'] = 65.0
+                config['quality_tolerance'] = 5.0
                 (root / f'configs/{algorithm}.json').write_text(json.dumps(config))
                 bounds = json.loads((ROOT / 'configs/colline_bounds.json').read_text())
                 bounds_path = root / 'configs/colline_bounds.json'
                 bounds_path.write_text(json.dumps(bounds))
                 with patch('_inversion_cli.ROOT', root), \
                         patch('_inversion_cli.load_intensity_observations', return_value=()), \
-                        patch('src.inversion.evaluate_forward_model', return_value=SimpleNamespace(residual=1)):
+                        patch('src.inversion.evaluate_forward_model', return_value=SimpleNamespace(residual=1)), \
+                        patch('src.inversion.perf_counter', side_effect=(i * .123456789 for i in range(1000))), \
+                        patch('_inversion_cli.save_run_plots') as plot:
                     for override, expected in (([], 1), (['--max-fitness-evaluations', '2'], 2),
                                                (['--max-fitness-evaluations', 'None'], None)):
                         steps = ['--iterations', '0'] if algorithm == 'pso' else ['--generations', '0']
@@ -45,7 +51,49 @@ class InversionCliTest(unittest.TestCase):
                         self.assertEqual(report['max_fitness_evaluations'], expected)
                         self.assertEqual(report['settings']['max_fitness_evaluations'], expected)
                         self.assertEqual(saved['max_fitness_evaluations'], expected)
-                        self.assertEqual(report['algorithm_config'], saved)
+                        self.assertTrue({'algorithm_config', 'bounds_config', 'plot_config',
+                                         'seed', 'data_file'}.isdisjoint(report))
+                        self.assertEqual(json.loads((path.parent / 'plot.json').read_text()), plot_config)
+                        self.assertFalse(list(path.parent.glob('*.png')))
+                        plot.assert_not_called()
+                        self.assertEqual(saved['quality_reference'], 65.0)
+                        self.assertEqual(saved['quality_tolerance'], 5.0)
+                        elapsed = [entry['elapsed_seconds'] for entry in report['history']]
+                        self.assertEqual(elapsed, sorted(elapsed))
+                        self.assertGreaterEqual(elapsed[0], 0)
+                        evaluations = [entry['fitness_evaluations'] for entry in report['history']]
+                        self.assertEqual(evaluations, sorted(evaluations))
+                        self.assertEqual(evaluations[-1], report['fitness_evaluations'])
+                        for entry in report['history']:
+                            self.assertGreaterEqual(entry['population_diversity'], 0)
+                            self.assertEqual(entry['elapsed_seconds'], round(entry['elapsed_seconds'], 2))
+                            self.assertEqual(entry['best_residual_so_far'], 1)
+                            for key, value in entry.items():
+                                if 'diversity' in key:
+                                    self.assertEqual(value, round(value, 4))
+                            if algorithm == 'nga':
+                                self.assertEqual(list(entry)[-4:], ['population_diversity',
+                                    'inter_deme_diversity', 'intra_deme_diversity', 'elapsed_seconds'])
+                                self.assertGreaterEqual(entry['intra_deme_diversity'], 0)
+                                self.assertGreaterEqual(entry['inter_deme_diversity'], 0)
+                        for result in report[algorithm]:
+                            self.assertEqual(set(result['model']), set(bounds['bounds']))
+                            self.assertEqual(list(result)[1:4], ['residual',
+                                'distinct_high_quality_solutions', 'population_diversity'])
+                            self.assertEqual(result['population_diversity'],
+                                             report['history'][-1]['population_diversity'])
+                            self.assertEqual(result['distinct_high_quality_solutions'],
+                                             report['fitness_evaluations'])
+                            self.assertGreaterEqual(result['total_elapsed_seconds'], elapsed[-1])
+                            self.assertEqual(result['total_elapsed_seconds'],
+                                             round(result['total_elapsed_seconds'], 2))
+                            if algorithm == 'nga':
+                                last = next(entry for entry in reversed(report['history'])
+                                            if entry['deme'] == result['deme'])
+                                self.assertEqual(result['intra_deme_diversity'],
+                                                 last['intra_deme_diversity'])
+                                self.assertEqual(result['inter_deme_diversity'],
+                                                 last['inter_deme_diversity'])
                         self.assertEqual(path.parent.parent, root / 'results/colline' / algorithm)
                         if expected is not None:
                             self.assertEqual(report['fitness_evaluations'], expected)
@@ -96,6 +144,7 @@ class InversionCliTest(unittest.TestCase):
                         overrides += ['--demes', '2']
                     command = [sys.executable, str(ROOT / f'scripts/run_{algorithm}.py'),
                                *selector, *overrides, '--seed', '17', '--output', directory]
+                    command += ['--max-fitness-evaluations', 'null']
                     # Run from outside the repository to check path resolution.
                     for _ in range(2):
                         result = subprocess.run(command, cwd=directory, capture_output=True,
@@ -108,16 +157,29 @@ class InversionCliTest(unittest.TestCase):
                         report = json.loads(path.read_text())
                         self.assertEqual(report['dataset'], dataset)
                         self.assertEqual(report['algorithm'], algorithm)
-                        self.assertEqual(report['seed'], 17)
-                        self.assertEqual(report['bounds_config'], bounds)
-                        self.assertEqual(report['data_file'], str(ROOT / bounds['data_file']))
+                        self.assertTrue({'algorithm_config', 'bounds_config', 'plot_config',
+                                         'seed', 'data_file'}.isdisjoint(report))
+                        for result in report[algorithm]:
+                            self.assertEqual(set(result['model']), set(bounds['bounds']))
                         config = json.loads((path.parent / f'{algorithm}.json').read_text())
-                        self.assertEqual(config, report['algorithm_config'])
                         self.assertEqual(config['seed'], 17)
                         self.assertEqual(config['swarm_size' if algorithm == 'pso' else 'population_size'], 4)
                         self.assertEqual(json.loads((path.parent / f'{dataset}_bounds.json').read_text()), bounds)
+                        self.assertEqual(json.loads((path.parent / 'plot.json').read_text()),
+                                         json.loads((ROOT / 'configs/plot.json').read_text()))
                         self.assertEqual({entry['stage'] for entry in report['history']}, {algorithm.upper()})
                         self.assertTrue(report['unique_forward_evaluations'] > 0)
+                        expected_plots = {'algorithm_dynamics.png'}
+                        if algorithm == 'nga':
+                            expected_plots.add('nga_diversity_dynamics.png')
+                        self.assertEqual({p.name for p in path.parent.glob('*.png')}, expected_plots)
+                        for filename in expected_plots:
+                            self.assertEqual((path.parent / filename).read_bytes()[:8], b'\x89PNG\r\n\x1a\n')
+                        # Wall-clock timings vary; all numerical search results must match.
+                        for entry in report['history']:
+                            entry.pop('elapsed_seconds')
+                        for entry in report[algorithm]:
+                            entry.pop('total_elapsed_seconds')
                         snapshots.append(report)
                     self.assertEqual(snapshots[0], snapshots[1])
 
