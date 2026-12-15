@@ -48,7 +48,7 @@ def parse_args(algorithm: str, argv: list[str] | None = None):
     parser.add_argument('--output', type=Path,
                         help='parent directory for unique experiment folders')
     parser.add_argument('--name', type=run_name,
-                        help='optional run name appended after the timestamp and algorithm')
+                        help='optional run name placed between the algorithm and timestamp')
     parser.add_argument('--seed', type=int, help='override the random seed')
     parser.add_argument('--max-fitness-evaluations', default=argparse.SUPPRESS,
                         help='positive evaluation budget, or null to use generations/iterations')
@@ -84,7 +84,7 @@ def save_experiment(parent: Path, algorithm: str, config: dict,
     while True:
         timestamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
         suffix = f'_{name}' if name is not None else ''
-        destination = parent / f'{timestamp}_{algorithm}{suffix}'
+        destination = parent / f'{algorithm}{suffix}_{timestamp}'
         try:
             destination.mkdir()
             break
