@@ -1,0 +1,12 @@
+{
+  "seed": 333,
+  "population_size": 100,
+  "generations": 20,
+  "max_fitness_evaluations": 10000,
+  "quality_reference": 60.0,
+  "quality_tolerance": 3.0,
+  "replacement_fraction": 0.2,
+  "crossover_probability": 0.9,
+  "mutation_probability": 0.06,
+  "restart_after": 10
+}
