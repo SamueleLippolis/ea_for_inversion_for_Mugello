@@ -1,0 +1,12 @@
+{
+  "seed": 333,
+  "swarm_size": 36,
+  "iterations": 50,
+  "max_fitness_evaluations": 10000,
+  "quality_reference": 60.0,
+  "quality_tolerance": 3.0,
+  "inertia_weight": 0.7,
+  "cognitive_weight": 1.5,
+  "social_weight": 1.5,
+  "maximum_velocity_fraction": 0.2
+}

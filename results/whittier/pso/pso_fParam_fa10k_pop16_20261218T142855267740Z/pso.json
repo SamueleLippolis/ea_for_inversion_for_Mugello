@@ -1,8 +1,8 @@
 {
   "seed": 333,
-  "swarm_size": 36,
+  "swarm_size": 16,
   "iterations": 50,
-  "max_fitness_evaluations": 500,
+  "max_fitness_evaluations": 10000,
   "quality_reference": 60.0,
   "quality_tolerance": 3.0,
   "inertia_weight": 0.7,
