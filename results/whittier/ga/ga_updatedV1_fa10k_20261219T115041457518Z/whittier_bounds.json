@@ -1,0 +1,73 @@
+{
+  "dataset": "whittier",
+  "data_file": "data/whittier_narrow/ca100187pq-ok1.idl",
+  "intensity_law": 2,
+  "forward_settings": {
+    "samples": 256,
+    "sampling_interval": 0.05,
+    "intensity_rounding": "truncate",
+    "near_field_geometry": "latitude"
+  },
+  "bounds": {
+    "latitude": {
+      "lower": 33.93,
+      "upper": 34.07,
+      "step": 0.01
+    },
+    "longitude": {
+      "lower": -118.14,
+      "upper": -117.96,
+      "step": 0.01
+    },
+    "strike": {
+      "lower": 0,
+      "upper": 359,
+      "step": 1
+    },
+    "rake": {
+      "lower": 60,
+      "upper": 115,
+      "step": 1
+    },
+    "dip": {
+      "lower": 30,
+      "upper": 50,
+      "step": 1
+    },
+    "depth": {
+      "lower": 15,
+      "upper": 25,
+      "step": 0.1
+    },
+    "length_plus": {
+      "lower": 2,
+      "upper": 20,
+      "step": 0.1
+    },
+    "length_minus": {
+      "lower": 0.1,
+      "upper": 20,
+      "step": 0.1
+    },
+    "mach_plus": {
+      "lower": 0.6,
+      "upper": 0.8,
+      "step": 0.01
+    },
+    "mach_minus": {
+      "lower": -0.8,
+      "upper": -0.6,
+      "step": 0.01
+    },
+    "s_velocity": {
+      "lower": 3,
+      "upper": 3.55,
+      "step": 0.01
+    },
+    "seismic_moment": {
+      "lower": 1e+25,
+      "upper": 3.5e+25,
+      "step": 1e+23
+    }
+  }
+}
